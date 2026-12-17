@@ -20,6 +20,7 @@
   const assetCache = new Map();
   /** @type {any} */
   let currentManifesto = null;
+  let latestManifestoRequest = 0;
   /** @type {any} */
   let cachedUi = null;
 
@@ -33,15 +34,13 @@
   }
 
   /**
-   * Memuatkan fail manifesto mengikut bahasa yang dipilih.
-   * @param {string} lang
+   * Mendapatkan fail manifesto dengan sandaran Bahasa Melayu.
+   * @param {string} targetLang
    * @returns {Promise<any>}
    */
-  async function loadManifestoForLanguage(lang) {
-    const targetLang = MANIFESTO_PATH_BY_LANG[lang] ? lang : 'ms';
+  async function getManifestoForLanguage(targetLang) {
     if (manifestoCache.has(targetLang)) {
-      currentManifesto = manifestoCache.get(targetLang);
-      return currentManifesto;
+      return manifestoCache.get(targetLang);
     }
 
     try {
@@ -53,15 +52,27 @@
         );
       }
       manifestoCache.set(targetLang, data);
-      currentManifesto = data;
       return data;
     } catch (err) {
       if (targetLang !== 'ms') {
         console.warn(`Gagal memuatkan manifesto-${targetLang}.json, menggunakan sandaran manifesto-ms.json.`, err);
-        return loadManifestoForLanguage('ms');
+        return getManifestoForLanguage('ms');
       }
       throw err;
     }
+  }
+
+  /** @param {string} lang */
+  async function loadManifestoForLanguage(lang) {
+    const targetLang = MANIFESTO_PATH_BY_LANG[lang] ? lang : 'ms';
+    const request = ++latestManifestoRequest;
+    const data = await getManifestoForLanguage(targetLang);
+
+    // Respons yang lewat tidak boleh menukar data bahasa yang sudah dipilih semula.
+    if (request === latestManifestoRequest) {
+      currentManifesto = data;
+    }
+    return data;
   }
 
   /** @param {string} [initialLang] */
@@ -71,7 +82,6 @@
       loadManifestoForLanguage(initialLang || 'ms')
     ]);
     cachedUi = uiData;
-    currentManifesto = manifestoData;
     return { uiData, manifestoData };
   }
 
