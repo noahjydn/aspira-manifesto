@@ -45,14 +45,8 @@
         ms: 'Majlis Perwakilan Pelajar UNISEL • Pilihan Raya Kampus Sesi 2026/2027',
         en: 'UNISEL Student Representative Council • Campus Election 2026/2027 Session'
       },
-      headlinePrefix: { ms: 'Suara', en: 'Voice of' },
-      headlineAccent1: { ms: 'Warisan', en: 'Heritage' },
-      headlineMiddle: { ms: 'Langkah', en: 'Stride of' },
-      headlineAccent2: { ms: 'Mahasiswa', en: 'Students' },
-      introduction: {
-        ms: 'Menjunjung adat dan jati diri, memperkasa kebajikan dan akademik. Bersama kita membina kampus yang lebih progresif, harmoni, dan inklusif untuk semua.',
-        en: 'Upholding heritage and identity while empowering student welfare and academics. Together we build a more progressive, harmonious, and inclusive campus for all.'
-      },
+      headlinePrefix: { ms: 'KEKALKAN', en: 'SUSTAIN' },
+      headlineAccent: { ms: 'KEHEBATAN', en: 'EXCELLENCE' },
       primaryCta: { ms: 'Kenali Barisan Calon', en: 'Meet the Candidates' },
       secondaryCta: { ms: 'Terokai 5 Teras Aku Janji', en: 'Explore Five Core Commitments' }
     },
@@ -266,10 +260,7 @@
     setUiById('hero-logo-sub', 'hero.logoSubtext');
     setUiById('hero-badge', 'hero.badge');
     setUiById('hero-h1-prefix', 'hero.headlinePrefix');
-    setUiById('hero-h1-accent1', 'hero.headlineAccent1');
-    setUiById('hero-h1-middle', 'hero.headlineMiddle');
-    setUiById('hero-h1-accent2', 'hero.headlineAccent2');
-    setUiById('hero-description', 'hero.introduction');
+    setUiById('hero-h1-accent', 'hero.headlineAccent');
 
     setUiById('showcase-eyebrow', 'sections.showcaseEyebrow');
     setUiById('heading-showcase', 'sections.showcaseTitle');
@@ -465,6 +456,7 @@
         (f) => ({
           code: f.code,
           label: f.code,
+          title: f.name,
           count: facultyCandidates.filter(
             /** @param {any} c */
             (c) => c.faculty === f.code
@@ -482,6 +474,7 @@
       btn.className = `faculty-tab ${tab.code === activeFacultyFilter ? 'is-active' : ''}`;
       btn.dataset.faculty = tab.code;
       btn.setAttribute('aria-pressed', String(tab.code === activeFacultyFilter));
+      if (tab.title && tab.title !== tab.label) btn.title = tab.title;
 
       const labelSpan = document.createElement('span');
       labelSpan.textContent = tab.label;
@@ -519,6 +512,7 @@
       /** @param {any} facultyObj */
       (facultyObj) => {
         const code = facultyObj.code;
+        const facultyName = facultyObj.name || code;
         const members = data.candidates.filter(
           /** @param {any} c */
           (c) => c.faculty === code
@@ -541,10 +535,10 @@
         h3.className = 'faculty-group-title';
         h3.textContent = code;
 
-        if (facultyObj.name && facultyObj.name !== code) {
+        if (facultyName !== code) {
           const sub = document.createElement('span');
           sub.className = 'faculty-group-sub';
-          sub.textContent = ` — ${facultyObj.name}`;
+          sub.textContent = ` — ${facultyName}`;
           h3.appendChild(sub);
         }
 
@@ -553,6 +547,7 @@
 
         const grid = document.createElement('div');
         grid.className = members.length === 2 ? 'faculty-grid faculty-grid--two' : 'faculty-grid';
+        if (code === 'FESS' && members.length !== 2) grid.classList.add('faculty-grid--fess');
 
         members.forEach(
           /** @param {any} candidate */
@@ -579,27 +574,45 @@
 
             const roleMeta = document.createElement('p');
             roleMeta.className = 'card-role-meta';
-            roleMeta.textContent = `${candidate.role} • ${candidate.faculty}`;
+            roleMeta.textContent = `${candidate.role} • ${facultyName}`;
 
             body.appendChild(h4);
             body.appendChild(roleMeta);
 
             if (candidate.branding && candidate.branding.name) {
-              const brandingDiv = document.createElement('div');
-              brandingDiv.className = 'candidate-branding';
+              const externalUrl = loader.getExternalManifestoUrl(candidate);
+              const brandingBox = document.createElement(externalUrl ? 'a' : 'div');
+              brandingBox.className = 'candidate-branding';
 
               const bTitle = document.createElement('span');
               bTitle.className = 'candidate-branding-title';
               bTitle.textContent = candidate.branding.name;
-              brandingDiv.appendChild(bTitle);
+              brandingBox.appendChild(bTitle);
 
               if (candidate.branding.slogan) {
                 const bSlogan = document.createElement('span');
                 bSlogan.className = 'candidate-branding-slogan';
                 bSlogan.textContent = candidate.branding.slogan;
-                brandingDiv.appendChild(bSlogan);
+                brandingBox.appendChild(bSlogan);
               }
-              body.appendChild(brandingDiv);
+              if (brandingBox instanceof HTMLAnchorElement) {
+                const action = i18n.ui('buttons.exploreExternalManifesto', 'Terokai Manifesto Lengkap');
+                const opensInNewTab = i18n.ui('buttons.opensInNewTab', 'dibuka dalam tab baharu');
+                brandingBox.classList.add('candidate-branding--link');
+                brandingBox.href = externalUrl;
+                brandingBox.target = '_blank';
+                brandingBox.rel = 'noopener noreferrer';
+                brandingBox.setAttribute('aria-label', `${action} — ${candidate.branding.name} (${opensInNewTab})`);
+
+                const actionText = document.createElement('span');
+                actionText.className = 'manifesto-external-action';
+                const icon = document.createElement('span');
+                icon.setAttribute('aria-hidden', 'true');
+                icon.textContent = '↗';
+                actionText.append(action, icon);
+                brandingBox.appendChild(actionText);
+              }
+              body.appendChild(brandingBox);
             }
 
             const btn = document.createElement('button');

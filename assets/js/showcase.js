@@ -39,6 +39,8 @@
       brandingBox: /** @type {HTMLElement | null} */ (root.querySelector('#showcase-branding')),
       brandingTitle: root.querySelector('#showcase-branding-title'),
       brandingSlogan: root.querySelector('#showcase-branding-slogan'),
+      brandingLink: root.querySelector('#showcase-branding-link'),
+      brandingLinkLabel: root.querySelector('#showcase-branding-link-label'),
       manifestoList: root.querySelector('#showcase-manifesto-list'),
       fullBtn: /** @type {HTMLElement | null} */ (root.querySelector('#showcase-full-btn')),
       fullBtnText: root.querySelector('#showcase-full-btn-text'),
@@ -67,6 +69,8 @@
     let dotsDelegated = false;
     /** @type {number | null} */
     let timerId = null;
+    /** @type {number | null} */
+    let exitTimerId = null;
     let progressStart = 0;
     /** @type {number | null} */
     let rafId = null;
@@ -187,7 +191,7 @@
           if (!(btn instanceof HTMLElement)) return;
           const idx = Number(btn.dataset.slideIndex);
           if (!Number.isNaN(idx)) {
-            goToSlide(idx, true);
+        goToSlide(idx);
           }
         });
       }
@@ -218,7 +222,7 @@
 
     function scheduleNextSlide() {
       clearTimers();
-      if (!isPlaying || isUserHovering || isUserFocused || document.hidden || reducedMotionQuery.matches) {
+      if (exitTimerId !== null || !isPlaying || isUserHovering || isUserFocused || document.hidden || reducedMotionQuery.matches) {
         return;
       }
       const candidates = getCandidates();
@@ -227,7 +231,7 @@
       const duration = getSlideDuration(candidate);
       animateProgress(duration);
       timerId = global.setTimeout(() => {
-        goToSlide((currentIndex + 1) % candidates.length, false);
+        goToSlide(currentIndex + 1);
       }, duration);
     }
 
@@ -243,10 +247,12 @@
 
       currentCandidateId = String(candidate.id || '');
 
-      if (animate && els.stage && !reducedMotionQuery.matches) {
+      if (els.stage) {
         els.stage.classList.remove('is-transitioning');
-        void els.stage.offsetWidth;
-        els.stage.classList.add('is-transitioning');
+        if (animate && !reducedMotionQuery.matches) {
+          void els.stage.offsetWidth;
+          els.stage.classList.add('is-transitioning');
+        }
       }
 
       const groupKey = getGroupKey(candidate);
@@ -254,7 +260,11 @@
       lastGroupKey = groupKey;
 
       if (els.groupBadge instanceof HTMLElement) {
-        els.groupBadge.textContent = i18n.ui(`groups.${groupKey}`, groupKey);
+        const groupLabel = i18n.ui(`groups.${groupKey}`, groupKey);
+        const facultyName = loader.getManifestoData()?.faculties?.find((faculty) => faculty.code === groupKey)?.name;
+        els.groupBadge.textContent = facultyName && facultyName !== groupKey
+          ? `${groupLabel} • ${facultyName}`
+          : groupLabel;
         if (groupChanged && animate && !reducedMotionQuery.matches) {
           els.groupBadge.classList.remove('is-group-changed');
           void els.groupBadge.offsetWidth;
@@ -284,6 +294,21 @@
           els.brandingSlogan.textContent = candidate.branding.slogan || '';
         } else {
           els.brandingBox.hidden = true;
+        }
+      }
+
+      if (els.brandingLink instanceof HTMLAnchorElement && els.brandingLinkLabel) {
+        const externalUrl = candidate.branding?.name ? loader.getExternalManifestoUrl(candidate) : '';
+        els.brandingLink.hidden = !externalUrl;
+        if (externalUrl) {
+          const action = i18n.ui('buttons.exploreExternalManifesto', 'Terokai Manifesto Lengkap');
+          const opensInNewTab = i18n.ui('buttons.opensInNewTab', 'dibuka dalam tab baharu');
+          els.brandingLink.href = externalUrl;
+          els.brandingLinkLabel.textContent = action;
+          els.brandingLink.setAttribute('aria-label', `${action} — ${candidate.branding.name} (${opensInNewTab})`);
+        } else {
+          els.brandingLink.removeAttribute('href');
+          els.brandingLink.removeAttribute('aria-label');
         }
       }
 
@@ -337,26 +362,45 @@
       updateDots(candidates);
     }
 
-    /**
-     * @param {number} index
-     * @param {boolean} fromUserInteraction
-     */
-    function goToSlide(index, fromUserInteraction) {
+    function clearSlideExit() {
+      if (exitTimerId !== null) {
+        clearTimeout(exitTimerId);
+        exitTimerId = null;
+      }
+      els.stage?.classList.remove('is-exiting');
+    }
+
+    function finishSlideChange() {
+      clearSlideExit();
+      renderSlide(currentIndex, true, true);
+      if (!isPlaying && els.progressFill) els.progressFill.style.width = '0%';
+      scheduleNextSlide();
+    }
+
+    /** @param {number} index */
+    function goToSlide(index) {
       const candidates = getCandidates();
       if (!candidates.length) return;
       currentIndex = (index + candidates.length) % candidates.length;
-      renderSlide(currentIndex, true, true);
-      if (isPlaying) {
+      if (candidates[currentIndex].id === currentCandidateId) {
+        clearSlideExit();
         scheduleNextSlide();
-      } else if (els.progressFill) {
-        els.progressFill.style.width = '0%';
+        return;
       }
-      if (fromUserInteraction && !isPlaying && els.progressFill) {
-        els.progressFill.style.width = '0%';
+      if (!els.stage || reducedMotionQuery.matches) {
+        finishSlideChange();
+        return;
+      }
+      if (exitTimerId === null) {
+        clearTimers();
+        els.stage.classList.add('is-exiting');
+        exitTimerId = global.setTimeout(finishSlideChange, 140);
       }
     }
 
     function refreshLanguage() {
+      const wasExiting = exitTimerId !== null;
+      clearSlideExit();
       const candidates = getCandidates();
       const matchedIdx = candidates.findIndex((c) => c.id === currentCandidateId);
       if (matchedIdx !== -1) {
@@ -368,14 +412,15 @@
       updateControlLabels();
       updatePlayPauseUI();
       renderSlide(currentIndex, false, false);
+      if (wasExiting) scheduleNextSlide();
     }
 
     if (els.prevBtn) {
-      els.prevBtn.addEventListener('click', () => goToSlide(currentIndex - 1, true));
+      els.prevBtn.addEventListener('click', () => goToSlide(currentIndex - 1));
     }
 
     if (els.nextBtn) {
-      els.nextBtn.addEventListener('click', () => goToSlide(currentIndex + 1, true));
+      els.nextBtn.addEventListener('click', () => goToSlide(currentIndex + 1));
     }
 
     if (els.playPauseBtn) {
@@ -407,10 +452,10 @@
         if (!(event instanceof KeyboardEvent)) return;
         if (event.key === 'ArrowLeft') {
           event.preventDefault();
-          goToSlide(currentIndex - 1, true);
+          goToSlide(currentIndex - 1);
         } else if (event.key === 'ArrowRight') {
           event.preventDefault();
-          goToSlide(currentIndex + 1, true);
+          goToSlide(currentIndex + 1);
         }
       });
 
@@ -459,7 +504,7 @@
           const dx = event.changedTouches[0].clientX - touchStartX;
           const dy = event.changedTouches[0].clientY - touchStartY;
           if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.25) {
-            goToSlide(dx < 0 ? currentIndex + 1 : currentIndex - 1, true);
+            goToSlide(dx < 0 ? currentIndex + 1 : currentIndex - 1);
           }
         },
         { passive: true }
@@ -478,6 +523,7 @@
       if (event.matches) {
         isPlaying = false;
         clearTimers();
+        if (exitTimerId !== null) finishSlideChange();
         updatePlayPauseUI();
       }
     });

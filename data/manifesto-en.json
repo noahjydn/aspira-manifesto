@@ -39,7 +39,7 @@
   "faculties": [
     {
       "code": "FESS",
-      "name": "FESS"
+      "name": "Faculty of Education and Social Science"
     },
     {
       "code": "FBA",
@@ -243,7 +243,7 @@
       "image": "HAZIQ",
       "branding": {
         "name": "GAGASAN IHSAN 2027",
-        "slogan": "Grounded in Values, Serving All."
+        "slogan": "Rooted in Values, Serving Everyone."
       },
       "manifesto": [
         {
@@ -261,6 +261,59 @@
           "title": "Governance and Sustainability",
           "description": "Work towards surplus food rescue (Rezeki Rescue), partnership and sponsorship networks (Rakan Ihsan), assessment of student needs through the Student Well-being Index (Indeks Kesejahteraan Mahasiswa), and systematic complaint monitoring (Suara Siswa)."
         }
+      ],
+      "externalManifestoUrl": "https://noahjydn.github.io/gagasan-ihsan-2027/en/"
+    },
+    {
+      "id": "saiful-adam",
+      "name": "SAIFUL ADAM",
+      "category": "faculty",
+      "faculty": "FESS",
+      "order": 9,
+      "role": "Faculty Representative Candidate",
+      "image": "SAIFUL_ADAM",
+      "manifesto": [
+        {
+          "id": "surau-facilities",
+          "title": "Improvement of Prayer Room Facilities",
+          "description": "Advocate for improvements to prayer room facilities at FPSS through discussions with the faculty, particularly the proposed replacement of damaged fans with air-conditioning facilities to improve the comfort of worshippers."
+        },
+        {
+          "id": "electrical-sticker-fees",
+          "title": "Reduction of Electrical Appliance Sticker Fees",
+          "description": "Advocate for more affordable electrical appliance sticker fees during the extended semesters in April and November/December through discussions with the Student Residence Centre."
+        },
+        {
+          "id": "inter-campus-relations",
+          "title": "Strengthening Inter-Campus Student Relations",
+          "description": "Strengthen relationships between students at the Bestari Jaya and Shah Alam campuses through collaborative programmes that promote fellowship, unity and greater interaction while reducing divisions between student communities."
+        }
+      ]
+    },
+    {
+      "id": "jivanitaa",
+      "name": "JIVANITAA",
+      "category": "faculty",
+      "faculty": "FESS",
+      "order": 10,
+      "role": "Faculty Representative Candidate",
+      "image": "JIVANITAA",
+      "manifesto": [
+        {
+          "id": "student-welfare-support",
+          "title": "Student Welfare and Support",
+          "description": "Improve the dissemination of financial assistance and welfare information through social media and official university communication channels, ensuring that students in need do not miss opportunities to receive assistance."
+        },
+        {
+          "id": "personal-wellbeing",
+          "title": "Personal Well-being",
+          "description": "Raise awareness of mental health and stress management through awareness programmes, sharing sessions and the promotion of a supportive student community."
+        },
+        {
+          "id": "wifi-connectivity",
+          "title": "Wi-Fi Facilities and Connectivity",
+          "description": "Advocate for improved Wi-Fi speed, stability and connectivity across all residential college blocks, while communicating student complaints and feedback to the relevant authorities for further improvements."
+        }
       ]
     },
     {
@@ -268,7 +321,7 @@
       "name": "YOSHANA THARSHINI",
       "category": "faculty",
       "faculty": "FBA",
-      "order": 9,
+      "order": 11,
       "role": "Faculty Representative Candidate",
       "image": "YOSHANA_THARSHINI",
       "manifesto": [
@@ -294,7 +347,7 @@
       "name": "IZZAT",
       "category": "faculty",
       "faculty": "FBA",
-      "order": 10,
+      "order": 12,
       "role": "Faculty Representative Candidate",
       "image": "IZZAT",
       "manifesto": [
@@ -320,7 +373,7 @@
       "name": "NURUL IZZAH",
       "category": "faculty",
       "faculty": "FCVAC",
-      "order": 11,
+      "order": 13,
       "role": "Faculty Representative Candidate",
       "image": "NURUL_IZZAH",
       "manifesto": [
@@ -346,7 +399,7 @@
       "name": "KIRTHANA",
       "category": "faculty",
       "faculty": "FCVAC",
-      "order": 12,
+      "order": 14,
       "role": "Faculty Representative Candidate",
       "image": "KIRTHANA",
       "manifesto": [
@@ -372,7 +425,7 @@
       "name": "LALITH KUMAR",
       "category": "faculty",
       "faculty": "FCVAC",
-      "order": 13,
+      "order": 15,
       "role": "Faculty Representative Candidate",
       "image": "LALITH_KUMAR",
       "manifesto": [

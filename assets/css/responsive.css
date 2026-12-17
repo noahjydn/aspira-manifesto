@@ -8,6 +8,25 @@
   }
 }
 
+/* Enam trek mengekalkan lebar tiga kad sambil memusatkan baris akhir FESS. */
+@media (min-width: 1025px) {
+  .faculty-grid--fess {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .faculty-grid--fess > .ornate-card {
+    grid-column: span 2;
+  }
+
+  .faculty-grid--fess > .ornate-card:nth-child(3n + 1):nth-last-child(2) {
+    grid-column: 2 / span 2;
+  }
+
+  .faculty-grid--fess > .ornate-card:nth-child(3n + 1):last-child {
+    grid-column: 3 / span 2;
+  }
+}
+
 /* Tablet & Skrin Sederhana (<= 1024px) */
 @media (max-width: 1024px) {
   .pillars-grid {

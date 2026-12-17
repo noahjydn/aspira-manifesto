@@ -521,20 +521,13 @@ body.is-lang-switching main {
 
 .hero-title {
   font-family: var(--font-serif);
-  font-size: clamp(2.15rem, 5.2vw, 3.75rem);
+  font-size: clamp(1.8rem, 5.2vw, 3.75rem);
   font-weight: 700;
-  line-height: 1.15;
+  line-height: 1.1;
   letter-spacing: -0.01em;
-  margin: 0 0 1.15rem;
-}
-
-.hero-description {
-  margin: 0 auto 2rem;
-  max-width: 40rem;
-  font-size: clamp(0.98rem, 1.8vw, 1.125rem);
-  color: #E7E5E4;
-  font-weight: 300;
-  line-height: 1.75;
+  text-wrap: balance;
+  color: var(--ivory);
+  margin: 0 0 clamp(1.5rem, 3vw, 2rem);
 }
 
 .hero-actions {
@@ -633,6 +626,7 @@ body.is-lang-switching main {
   letter-spacing: 0.12em;
   text-transform: uppercase;
   border: 1px solid rgba(212, 175, 55, 0.5);
+  max-width: 100%;
 }
 
 .showcase-counter {
@@ -707,6 +701,15 @@ body.is-lang-switching main {
   font-style: italic;
   font-size: 0.82rem;
   color: var(--ink-muted);
+}
+
+.showcase-branding-link {
+  min-height: 44px;
+  margin-top: 0.4rem;
+  padding: 0.4rem 0.65rem;
+  background: var(--ivory);
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  border-radius: 0.5rem;
 }
 
 .showcase-manifesto-list {
@@ -1276,6 +1279,14 @@ body.is-lang-switching main {
   justify-content: center;
 }
 
+.faculty-grid--fess {
+  align-items: stretch;
+}
+
+.faculty-grid--fess .manifesto-toggle-btn {
+  margin-top: auto;
+}
+
 /* Kad Calon Fakulti */
 .ornate-card {
   position: relative;
@@ -1357,6 +1368,42 @@ body.is-lang-switching main {
   font-style: italic;
   color: var(--ink-muted);
   margin-top: 0.15rem;
+}
+
+.manifesto-external-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--crimson);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.candidate-branding .manifesto-external-action {
+  margin-top: 0.45rem;
+}
+
+.candidate-branding--link,
+.showcase-branding-link {
+  cursor: pointer;
+  transition: border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease;
+}
+
+.candidate-branding--link:focus-visible,
+.showcase-branding-link:focus-visible {
+  border-color: var(--gold);
+  outline: 2px solid var(--crimson-dark);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .candidate-branding--link:hover,
+  .showcase-branding-link:hover {
+    border-color: var(--gold);
+    box-shadow: 0 6px 14px rgba(74, 8, 16, 0.12);
+    transform: translateY(-2px);
+  }
 }
 
 /* Butang & Accordion Manifesto */

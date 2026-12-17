@@ -21,9 +21,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
 
   <!-- Stylesheet Produksi Tempatan -->
-  <link rel="stylesheet" href="assets/css/main.css" />
-  <link rel="stylesheet" href="assets/css/animations.css" />
-  <link rel="stylesheet" href="assets/css/responsive.css" />
+  <link rel="stylesheet" href="assets/css/main.css?v=1.7" />
+  <link rel="stylesheet" href="assets/css/animations.css?v=1.7" />
+  <link rel="stylesheet" href="assets/css/responsive.css?v=1.7" />
 </head>
 <body>
   <!-- 1. BAR NAVIGASI -->
@@ -110,12 +110,8 @@
         </div>
 
         <h1 class="hero-title hero-animate hero-animate--delay-2">
-          <span id="hero-h1-prefix">Kekalkan</span> <span id="hero-h1-accent1" class="gold-gradient-text">Kehebatan</span>
+          <span id="hero-h1-prefix">KEKALKAN</span> <span id="hero-h1-accent" class="gold-gradient-text">KEHEBATAN</span>
         </h1>
-
-        <p id="hero-description" class="hero-description hero-animate hero-animate--delay-2">
-          Menjunjung adat dan jati diri, memperkasa kebajikan dan akademik. Bersama kita membina kampus yang lebih progresif, harmoni, dan inklusif untuk semua.
-        </p>
 
         <div class="hero-actions hero-animate hero-animate--delay-3">
           <a href="#kenali-calon" class="btn-primary" data-ui-key="hero.primaryCta">Kenali Barisan Calon</a>
@@ -140,7 +136,7 @@
           <div class="showcase-shell" role="region" aria-roledescription="karusel" aria-label="Showcase Barisan Calon ASPIRA" tabindex="0">
             <div class="showcase-topbar">
               <span id="showcase-group-badge" class="showcase-group-badge">BARISAN CALON MAJLIS TERTINGGI</span>
-              <span id="showcase-counter" class="showcase-counter" aria-live="polite">01 / 13</span>
+              <span id="showcase-counter" class="showcase-counter" aria-live="polite"></span>
             </div>
 
             <div class="showcase-stage">
@@ -164,6 +160,10 @@
                 <div id="showcase-branding" class="showcase-branding" hidden>
                   <span id="showcase-branding-title" class="showcase-branding-title"></span>
                   <span id="showcase-branding-slogan" class="showcase-branding-slogan"></span>
+                  <a id="showcase-branding-link" class="showcase-branding-link manifesto-external-action" target="_blank" rel="noopener noreferrer" hidden>
+                    <span id="showcase-branding-link-label"></span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
                 </div>
 
                 <ul id="showcase-manifesto-list" class="showcase-manifesto-list">
@@ -312,8 +312,8 @@
 
   <!-- Skrip Produksi Dwibahasa -->
   <script src="assets/js/i18n.js"></script>
-  <script src="assets/js/data-loader.js"></script>
-  <script src="assets/js/showcase.js"></script>
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/data-loader.js?v=1.7"></script>
+  <script src="assets/js/showcase.js?v=1.7"></script>
+  <script src="assets/js/main.js?v=1.7"></script>
 </body>
 </html>

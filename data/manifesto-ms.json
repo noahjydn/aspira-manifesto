@@ -39,7 +39,7 @@
   "faculties": [
     {
       "code": "FESS",
-      "name": "FESS"
+      "name": "Fakulti Pendidikan dan Sains Sosial"
     },
     {
       "code": "FBA",
@@ -261,6 +261,59 @@
           "title": "Tadbir Urus dan Kelestarian",
           "description": "Mengusahakan penyelamatan lebihan makanan (Rezeki Rescue), jaringan kerjasama dan penajaan (Rakan Ihsan), kajian keperluan mahasiswa melalui Indeks Kesejahteraan Mahasiswa serta pemantauan aduan secara sistematik (Suara Siswa)."
         }
+      ],
+      "externalManifestoUrl": "https://noahjydn.github.io/gagasan-ihsan-2027/en/"
+    },
+    {
+      "id": "saiful-adam",
+      "name": "SAIFUL ADAM",
+      "category": "faculty",
+      "faculty": "FESS",
+      "order": 9,
+      "role": "Calon Kerusi Fakulti",
+      "image": "SAIFUL_ADAM",
+      "manifesto": [
+        {
+          "id": "surau-facilities",
+          "title": "Penambahbaikan Fasiliti Surau",
+          "description": "Memperjuangkan penambahbaikan kemudahan surau di FPSS melalui perbincangan bersama pihak fakulti, khususnya cadangan menggantikan kipas yang rosak dengan kemudahan penghawa dingin demi keselesaan jemaah."
+        },
+        {
+          "id": "electrical-sticker-fees",
+          "title": "Pengurangan Yuran Pelekat Elektrik",
+          "description": "Memperjuangkan pengurangan kadar yuran pelekat elektrik bagi semester panjang pada bulan April dan November/Disember melalui perbincangan bersama Pusat Residensi Pelajar supaya kadar yang dikenakan lebih berpatutan."
+        },
+        {
+          "id": "inter-campus-relations",
+          "title": "Pengukuhan Ukhuwah Antara Kampus",
+          "description": "Memperkukuh hubungan mahasiswa kampus Bestari Jaya dan Shah Alam melalui kerjasama serta penganjuran program bersama bagi memupuk persaudaraan, perpaduan dan mengurangkan budaya berpuak-puak."
+        }
+      ]
+    },
+    {
+      "id": "jivanitaa",
+      "name": "JIVANITAA",
+      "category": "faculty",
+      "faculty": "FESS",
+      "order": 10,
+      "role": "Calon Kerusi Fakulti",
+      "image": "JIVANITAA",
+      "manifesto": [
+        {
+          "id": "student-welfare-support",
+          "title": "Prihatin Mahasiswa",
+          "description": "Memperluaskan hebahan maklumat bantuan kewangan dan kebajikan melalui media sosial serta saluran rasmi universiti supaya mahasiswa yang memerlukan tidak terlepas peluang mendapatkan bantuan."
+        },
+        {
+          "id": "personal-wellbeing",
+          "title": "Kesejahteraan Diri",
+          "description": "Meningkatkan kesedaran berkaitan kesihatan mental dan pengurusan tekanan melalui program kesedaran, sesi perkongsian serta pemupukan budaya saling menyokong dalam kalangan mahasiswa."
+        },
+        {
+          "id": "wifi-connectivity",
+          "title": "Kemudahan dan Kualiti Wi-Fi",
+          "description": "Memperjuangkan penambahbaikan kelajuan, kestabilan dan kualiti Wi-Fi di setiap blok kolej kediaman serta membawa aduan dan maklum balas mahasiswa kepada pihak bertanggungjawab untuk tindakan penambahbaikan."
+        }
       ]
     },
     {
@@ -268,7 +321,7 @@
       "name": "YOSHANA THARSHINI",
       "category": "faculty",
       "faculty": "FBA",
-      "order": 9,
+      "order": 11,
       "role": "Calon Kerusi Fakulti",
       "image": "YOSHANA_THARSHINI",
       "manifesto": [
@@ -294,7 +347,7 @@
       "name": "IZZAT",
       "category": "faculty",
       "faculty": "FBA",
-      "order": 10,
+      "order": 12,
       "role": "Calon Kerusi Fakulti",
       "image": "IZZAT",
       "manifesto": [
@@ -320,7 +373,7 @@
       "name": "NURUL IZZAH",
       "category": "faculty",
       "faculty": "FCVAC",
-      "order": 11,
+      "order": 13,
       "role": "Calon Kerusi Fakulti",
       "image": "NURUL_IZZAH",
       "manifesto": [
@@ -346,7 +399,7 @@
       "name": "KIRTHANA",
       "category": "faculty",
       "faculty": "FCVAC",
-      "order": 12,
+      "order": 14,
       "role": "Calon Kerusi Fakulti",
       "image": "KIRTHANA",
       "manifesto": [
@@ -372,7 +425,7 @@
       "name": "LALITH KUMAR",
       "category": "faculty",
       "faculty": "FCVAC",
-      "order": 13,
+      "order": 15,
       "role": "Calon Kerusi Fakulti",
       "image": "LALITH_KUMAR",
       "manifesto": [

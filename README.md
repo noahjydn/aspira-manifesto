@@ -24,7 +24,7 @@ Repositori statik rasmi laman web manifesto dwibahasa (**Bahasa Melayu** & **Eng
     │   └── main.js
     └── images/
         ├── party/                      # Letakkan aspira.png atau aspira.jpg di sini
-        ├── candidates/                 # Letakkan gambar rasmi 13 calon di sini
+        ├── candidates/                 # Letakkan gambar rasmi calon di sini
         └── placeholders/
             └── candidate-placeholder.svg
 ```
@@ -32,6 +32,6 @@ Repositori statik rasmi laman web manifesto dwibahasa (**Bahasa Melayu** & **Eng
 ## Pengisian Gambar & Penyuntingan Kandungan
 
 - **Logo Parti:** Letakkan `aspira.png` (lutsinar disyorkan) atau `aspira.jpg` di dalam `assets/images/party/`.
-- **Gambar Calon:** Letakkan gambar 13 calon mengikut nama fail tepat (peka huruf besar/kecil, contohnya `HAZIQ.png` / `HAZIQ.jpg`) di dalam `assets/images/candidates/`.
+- **Gambar Calon:** Letakkan gambar rasmi calon di dalam `assets/images/candidates/`. Rujuk [senarai nama fail](assets/images/candidates/README.txt) untuk padanan huruf besar dan kecil.
 - **Kandungan Manifesto:** Sunting `data/manifesto-ms.json` (Bahasa Melayu) dan `data/manifesto-en.json` (English) secara berasingan tanpa perlu mengubah kod HTML, CSS atau JavaScript.
 - **Penerbitan:** Aktifkan **Settings → Pages → Deploy from a branch → `main` / `/ (root)`** di GitHub.

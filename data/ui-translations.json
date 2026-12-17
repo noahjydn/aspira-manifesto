@@ -61,24 +61,12 @@
       "en": "UNISEL Student Representative Council • Campus Election 2026/2027 Session"
     },
     "headlinePrefix": {
-      "ms": "Suara",
-      "en": "Voice of"
+      "ms": "KEKALKAN",
+      "en": "SUSTAIN"
     },
-    "headlineAccent1": {
-      "ms": "Warisan",
-      "en": "Heritage"
-    },
-    "headlineMiddle": {
-      "ms": "Langkah",
-      "en": "Stride of"
-    },
-    "headlineAccent2": {
-      "ms": "Mahasiswa",
-      "en": "Students"
-    },
-    "introduction": {
-      "ms": "Menjunjung adat dan jati diri, memperkasa kebajikan dan akademik. Bersama kita membina kampus yang lebih progresif, harmoni, dan inklusif untuk semua.",
-      "en": "Upholding heritage and identity while empowering student welfare and academics. Together we build a more progressive, harmonious, and inclusive campus for all."
+    "headlineAccent": {
+      "ms": "KEHEBATAN",
+      "en": "EXCELLENCE"
     },
     "primaryCta": {
       "ms": "Kenali Barisan Calon",
@@ -201,6 +189,14 @@
     "backToTop": {
       "ms": "Kembali ke Atas",
       "en": "Back to Top"
+    },
+    "exploreExternalManifesto": {
+      "ms": "Terokai Manifesto Lengkap",
+      "en": "Explore the Full Manifesto"
+    },
+    "opensInNewTab": {
+      "ms": "dibuka dalam tab baharu",
+      "en": "opens in a new tab"
     }
   },
   "carousel": {

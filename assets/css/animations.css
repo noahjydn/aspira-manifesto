@@ -48,6 +48,16 @@
 }
 
 /* Transisi Showcase Calon */
+@keyframes slideOut {
+  to {
+    opacity: 0;
+  }
+}
+
+.showcase-stage.is-exiting {
+  animation: slideOut 140ms ease-in both;
+}
+
 @keyframes slidePortraitIn {
   from {
     opacity: 0;

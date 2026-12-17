@@ -142,6 +142,18 @@
     );
   }
 
+  /** @param {any} candidate */
+  function getExternalManifestoUrl(candidate) {
+    const value = candidate.externalManifestoUrl;
+    if (typeof value !== 'string') return '';
+    try {
+      const url = new URL(value);
+      return url.protocol === 'https:' ? url.href : '';
+    } catch {
+      return '';
+    }
+  }
+
   /**
    * @param {Element | null} wrapperEl
    * @param {any} candidate
@@ -217,6 +229,7 @@
     CANDIDATE_PLACEHOLDER_PATH,
     resolvePartyLogo,
     resolveCandidateImage,
+    getExternalManifestoUrl,
     hydrateCandidatePortrait,
     hydratePartyLogos
   };
