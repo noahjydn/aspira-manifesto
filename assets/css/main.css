@@ -1,0 +1,1581 @@
+/* ==========================================================================
+   ASPIRA — Stylesheet Utama (Produksi)
+   Identiti Visual: Kemelayuan Moden (Merah Pekat, Emas Diraja, Gading Hangat)
+   ========================================================================== */
+
+:root {
+  --crimson: #6B0F1A;
+  --crimson-dark: #4A0810;
+  --crimson-light: #8E1B2A;
+  --gold: #D4AF37;
+  --gold-light: #F3D267;
+  --gold-dark: #B58B1C;
+  --ivory: #FAF8F5;
+  --ivory-soft: #F3EFE8;
+  --ink: #292524;
+  --ink-muted: #57534E;
+  --header-height: 4.25rem;
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 1rem);
+}
+
+body {
+  margin: 0;
+  background-color: var(--ivory);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+button,
+a {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Utiliti Tipografi & Warna */
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.gold-gradient-text {
+  background: linear-gradient(120deg, var(--gold-light) 0%, var(--gold) 52%, var(--gold-dark) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Corak Songket Geometrik Kemelayuan Moden */
+.bg-songket {
+  background-color: var(--crimson-dark);
+  background-image:
+    linear-gradient(135deg, rgba(212, 175, 55, 0.07) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(212, 175, 55, 0.07) 25%, transparent 25%),
+    linear-gradient(45deg, rgba(212, 175, 55, 0.07) 25%, transparent 25%),
+    linear-gradient(315deg, rgba(212, 175, 55, 0.07) 25%, #4A0810 25%);
+  background-position: 20px 0, 20px 0, 0 0, 0 0;
+  background-size: 40px 40px;
+  background-repeat: repeat;
+}
+
+/* Kontena Utama */
+.container-narrow {
+  width: 100%;
+  max-width: 66rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+.container-wide {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+/* Tajuk Seksyen */
+.section-header {
+  text-align: center;
+  max-width: 44rem;
+  margin: 0 auto 3rem;
+}
+
+.section-eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--crimson);
+}
+
+.section-eyebrow--light {
+  color: var(--gold-light);
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.85rem, 3.4vw, 2.65rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--crimson-dark);
+  margin: 0.5rem 0 0.85rem;
+}
+
+.section-title--light {
+  color: #FFFFFF;
+}
+
+.section-subtitle {
+  margin: 0 auto;
+  color: var(--ink-muted);
+  font-size: 0.98rem;
+  max-width: 38rem;
+}
+
+.section-subtitle--light {
+  color: #E7E5E4;
+}
+
+.section-divider {
+  width: 5.5rem;
+  height: 3px;
+  margin: 1.15rem auto 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+/* ==========================================================================
+   1. BAR NAVIGASI
+   ========================================================================== */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: rgba(74, 8, 16, 0.96);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.32);
+  color: #FFFFFF;
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--header-height);
+  gap: 1rem;
+}
+
+.nav-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: #FFFFFF;
+  min-height: 44px;
+}
+
+.nav-logo-slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 0.65rem;
+  background: rgba(107, 15, 26, 0.85);
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  padding: 0.2rem;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.nav-logo-slot .party-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.nav-logo-slot .party-logo-fallback {
+  font-family: var(--font-serif);
+  font-weight: 800;
+  font-size: 0.85rem;
+  color: var(--gold-light);
+  letter-spacing: 0.04em;
+}
+
+.nav-brand-text {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: 0.08em;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.nav-link {
+  position: relative;
+  color: #E7E5E4;
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 0.5rem 0.15rem;
+  white-space: nowrap;
+  transition: color 200ms ease;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.2rem;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 220ms ease;
+}
+
+.nav-link:hover,
+.nav-link.is-active {
+  color: var(--gold-light);
+}
+
+.nav-link:hover::after,
+.nav-link.is-active::after {
+  transform: scaleX(1);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+/* Penukar Bahasa Segmented (BM | EN) */
+.lang-switcher {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 0.2rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  min-height: 40px;
+}
+
+.lang-slider {
+  position: absolute;
+  top: 0.2rem;
+  bottom: 0.2rem;
+  left: 0.2rem;
+  width: calc(50% - 0.2rem);
+  border-radius: 999px;
+  background: var(--gold);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.lang-switcher[data-active-lang="en"] .lang-slider {
+  transform: translateX(100%);
+}
+
+.lang-btn {
+  position: relative;
+  z-index: 1;
+  min-width: 44px;
+  min-height: 34px;
+  padding: 0 0.65rem;
+  border: 0;
+  background: transparent;
+  color: #E7E5E4;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: color 200ms ease;
+}
+
+.lang-btn.is-active {
+  color: var(--crimson-dark);
+}
+
+/* Transisi Halus Penukaran Bahasa (180ms) */
+main {
+  transition: opacity 180ms ease;
+}
+
+body.is-lang-switching main {
+  opacity: 0.72;
+}
+
+/* Sepanduk Ralat Pemuatan Data */
+.data-error-banner {
+  max-width: 46rem;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  background: #FEF2F2;
+  border: 1.5px solid #991B1B;
+  color: #7F1D1D;
+  text-align: center;
+}
+
+.data-error-banner h2 {
+  font-family: var(--font-serif);
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+}
+
+.data-error-banner p {
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 1.15rem;
+  min-height: 40px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--crimson-dark);
+  font-size: 0.825rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  transition: background-color 200ms ease, transform 200ms ease;
+}
+
+.nav-cta:hover {
+  background: var(--gold-light);
+  transform: translateY(-1px);
+}
+
+.mobile-menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 0.65rem;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  background: rgba(107, 15, 26, 0.65);
+  color: var(--gold-light);
+  cursor: pointer;
+}
+
+.mobile-drawer {
+  display: none;
+  border-top: 1px solid rgba(212, 175, 55, 0.25);
+  background-color: var(--crimson-dark);
+  padding: 0.75rem 1.25rem 1.25rem;
+}
+
+.mobile-drawer.is-open {
+  display: block;
+}
+
+.mobile-drawer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.mobile-drawer-link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.65rem;
+  color: #F5F5F4;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.mobile-drawer-link:hover {
+  background-color: rgba(212, 175, 55, 0.14);
+  color: var(--gold-light);
+}
+
+/* ==========================================================================
+   2. BAHAGIAN HERO & PENGENALAN PARTI
+   ========================================================================== */
+.hero-section {
+  position: relative;
+  color: #FFFFFF;
+  padding: 4.5rem 1.25rem 4.75rem;
+  border-bottom: 4px solid var(--gold);
+  overflow: hidden;
+}
+
+.hero-glow {
+  position: absolute;
+  top: -3rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(46rem, 90vw);
+  height: 16rem;
+  background: radial-gradient(ellipse at center, rgba(212, 175, 55, 0.16) 0%, transparent 72%);
+  pointer-events: none;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 50rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.hero-logo-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.hero-logo-slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 7.25rem;
+  height: 7.25rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: 1.35rem;
+  background: rgba(74, 8, 16, 0.85);
+  border: 2px solid rgba(212, 175, 55, 0.8);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28), 0 0 0 4px rgba(212, 175, 55, 0.12);
+}
+
+.hero-logo-slot .party-logo-img {
+  max-height: 5.5rem;
+  width: auto;
+  object-fit: contain;
+}
+
+.hero-logo-slot .party-logo-fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.hero-logo-fallback-title {
+  font-family: var(--font-serif);
+  font-weight: 800;
+  font-size: 1.65rem;
+  letter-spacing: 0.14em;
+  color: var(--gold-light);
+}
+
+.hero-logo-fallback-sub {
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #E7E5E4;
+}
+
+.hero-badge {
+  display: inline-block;
+  padding: 0.35rem 1rem;
+  border-radius: 999px;
+  background: rgba(212, 175, 55, 0.16);
+  border: 1px solid rgba(212, 175, 55, 0.52);
+  color: var(--gold-light);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 1.15rem;
+}
+
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.15rem, 5.2vw, 3.75rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin: 0 0 1.15rem;
+}
+
+.hero-description {
+  margin: 0 auto 2rem;
+  max-width: 40rem;
+  font-size: clamp(0.98rem, 1.8vw, 1.125rem);
+  color: #E7E5E4;
+  font-weight: 300;
+  line-height: 1.75;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 46px;
+  padding: 0.8rem 1.85rem;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--crimson-dark);
+  font-weight: 700;
+  font-size: 0.94rem;
+  text-decoration: none;
+  border: 1.5px solid var(--gold-light);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+  transition: background-color 220ms ease, transform 220ms ease, box-shadow 220ms ease;
+}
+
+.btn-primary:hover {
+  background: var(--gold-light);
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 46px;
+  padding: 0.8rem 1.85rem;
+  border-radius: 999px;
+  background: rgba(74, 8, 16, 0.45);
+  color: var(--gold-light);
+  font-weight: 600;
+  font-size: 0.94rem;
+  text-decoration: none;
+  border: 1.5px solid rgba(212, 175, 55, 0.65);
+  transition: background-color 220ms ease, border-color 220ms ease, transform 220ms ease;
+}
+
+.btn-secondary:hover {
+  background: rgba(212, 175, 55, 0.14);
+  border-color: var(--gold-light);
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   3. SHOWCASE BERANIMASI CALON MANIFESTO
+   ========================================================================== */
+.showcase-section {
+  padding: 4.5rem 0 5rem;
+  background: linear-gradient(180deg, #F4EFE6 0%, var(--ivory) 100%);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+}
+
+.showcase-shell {
+  position: relative;
+  background: #FFFFFF;
+  border-radius: 1.75rem;
+  border: 1.5px solid rgba(212, 175, 55, 0.45);
+  box-shadow: 0 22px 48px -18px rgba(74, 8, 16, 0.16);
+  padding: 1.5rem 1.5rem 1.35rem;
+}
+
+.showcase-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+}
+
+.showcase-group-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  background: var(--crimson-dark);
+  color: var(--gold-light);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: 1px solid rgba(212, 175, 55, 0.5);
+}
+
+.showcase-counter {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--crimson-dark);
+  letter-spacing: 0.06em;
+}
+
+.showcase-stage {
+  display: grid;
+  grid-template-columns: minmax(250px, 340px) 1fr;
+  gap: 2.25rem;
+  align-items: center;
+  min-height: 26.5rem;
+}
+
+.showcase-portrait-col {
+  padding-top: 1.75rem;
+}
+
+.showcase-details-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+.showcase-role-pill {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(107, 15, 26, 0.08);
+  border: 1px solid rgba(107, 15, 26, 0.22);
+  color: var(--crimson);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.65rem;
+}
+
+.showcase-name {
+  font-family: var(--font-serif);
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  font-weight: 700;
+  color: var(--crimson-dark);
+  line-height: 1.15;
+  margin: 0 0 0.45rem;
+}
+
+.showcase-branding {
+  margin: 0 0 1rem;
+  padding: 0.5rem 0.85rem;
+  border-left: 3px solid var(--gold);
+  background: rgba(212, 175, 55, 0.1);
+  border-radius: 0 0.5rem 0.5rem 0;
+}
+
+.showcase-branding-title {
+  display: block;
+  font-weight: 800;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  color: var(--crimson-dark);
+}
+
+.showcase-branding-slogan {
+  display: block;
+  font-style: italic;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.showcase-manifesto-list {
+  list-style: none;
+  margin: 0 0 1.35rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.showcase-manifesto-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 0.85rem;
+  background: var(--ivory);
+  border: 1px solid rgba(212, 175, 55, 0.28);
+}
+
+.showcase-item-num {
+  flex-shrink: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  background: var(--crimson);
+  color: var(--gold-light);
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.1rem;
+}
+
+.showcase-item-title {
+  display: block;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--crimson-dark);
+  margin-bottom: 0.12rem;
+}
+
+.showcase-item-desc {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.showcase-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.showcase-full-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.6rem 1.25rem;
+  border-radius: 0.75rem;
+  background: var(--crimson);
+  color: var(--gold-light);
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 200ms ease, transform 200ms ease;
+}
+
+.showcase-full-btn:hover {
+  background: var(--crimson-dark);
+  transform: translateY(-1px);
+}
+
+/* Kawalan Bawah Showcase */
+.showcase-controls-bar {
+  margin-top: 1.5rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid rgba(212, 175, 55, 0.25);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.showcase-nav-btns {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.showcase-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  background: var(--ivory);
+  color: var(--crimson-dark);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.showcase-ctrl-btn:hover {
+  background: var(--crimson);
+  color: var(--gold-light);
+  border-color: var(--gold);
+}
+
+.showcase-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.showcase-dot {
+  width: 0.65rem;
+  height: 0.65rem;
+  padding: 0;
+  border: 1px solid rgba(107, 15, 26, 0.35);
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+  transition: width 250ms ease, background-color 250ms ease, border-color 250ms ease;
+}
+
+.showcase-dot.is-active {
+  width: 1.75rem;
+  background: var(--crimson);
+  border-color: var(--gold);
+}
+
+.showcase-progress-track {
+  width: 100%;
+  height: 3px;
+  background: rgba(212, 175, 55, 0.2);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 0.85rem;
+}
+
+.showcase-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--crimson), var(--gold));
+  transform-origin: left center;
+}
+
+/* ==========================================================================
+   4. REKA BENTUK POTRET POP-OUT PREMIUM (BOLEH GUNA SEMULA)
+   ========================================================================== */
+.portrait-stage {
+  position: relative;
+  width: 100%;
+  max-width: 19rem;
+  aspect-ratio: 4 / 4.6;
+  margin: 0 auto;
+  overflow: visible;
+  isolation: isolate;
+}
+
+.portrait-stage--compact {
+  max-width: 16.5rem;
+  aspect-ratio: 4 / 4.4;
+}
+
+/* Bingkai Latar Belakang (Mengandungi bentuk hiasan tanpa memotong kepala potret) */
+.portrait-backdrop {
+  position: absolute;
+  inset: 14% 4% 0 4%;
+  border-radius: 1.35rem;
+  background: linear-gradient(160deg, var(--crimson) 0%, var(--crimson-dark) 100%);
+  border: 1.5px solid rgba(212, 175, 55, 0.72);
+  box-shadow: 0 16px 32px -12px rgba(74, 8, 16, 0.32);
+  overflow: hidden;
+  z-index: 1;
+}
+
+.portrait-backdrop--ivory {
+  background: linear-gradient(165deg, #FAF8F5 0%, #EFE8DC 100%);
+  border: 1.5px solid rgba(212, 175, 55, 0.65);
+}
+
+.portrait-backdrop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 50% 25%, rgba(212, 175, 55, 0.2) 0%, transparent 60%),
+    linear-gradient(135deg, rgba(212, 175, 55, 0.08) 25%, transparent 25%);
+  background-size: 100% 100%, 28px 28px;
+  pointer-events: none;
+}
+
+.portrait-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0.45rem;
+  border-radius: 1rem;
+  border: 1px dashed rgba(212, 175, 55, 0.35);
+  pointer-events: none;
+}
+
+/* Lapisan Potret (Melunjur ke atas bingkai tanpa bertindih seksyen lain) */
+.portrait-figure {
+  position: absolute;
+  inset: 0 6% 0 6%;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.portrait-img {
+  width: 100%;
+  height: 100%;
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Untuk PNG Lutsinar: siluet sebenar melunjur di atas bingkai */
+.portrait-stage.portrait-is-png .portrait-img {
+  object-fit: contain;
+  object-position: bottom center;
+  filter: drop-shadow(0 12px 18px rgba(40, 5, 10, 0.32));
+}
+
+/* Untuk JPG Biasa: bingkai editorial kemas tanpa memalsukan potongan lutsinar */
+.portrait-stage.portrait-is-jpg .portrait-figure {
+  inset: 3% 8% 3% 8%;
+}
+
+.portrait-stage.portrait-is-jpg .portrait-img {
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 1.05rem;
+  border: 2px solid rgba(212, 175, 55, 0.78);
+  box-shadow: 0 14px 28px -8px rgba(40, 5, 10, 0.35);
+}
+
+.portrait-placeholder {
+  width: 100%;
+  height: 100%;
+  padding-top: 16%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 0.75rem;
+}
+
+.portrait-placeholder svg {
+  width: 78%;
+  height: 82%;
+  border-radius: 0.85rem;
+}
+
+.portrait-placeholder-badge {
+  position: relative;
+  margin-top: -1.75rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(250, 248, 245, 0.92);
+  border: 1px solid rgba(212, 175, 55, 0.6);
+  color: var(--crimson-dark);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.portrait-stage:hover .portrait-img {
+  transform: translateY(-4px) scale(1.02);
+}
+
+/* ==========================================================================
+   5. 5 TERAS AKU JANJI
+   ========================================================================== */
+.pillars-section {
+  padding: 4.5rem 0 5rem;
+}
+
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1.5rem;
+}
+
+.pillar-card {
+  grid-column: span 2;
+  position: relative;
+  background: #FFFFFF;
+  border-radius: 1.25rem;
+  padding: 1.75rem;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  box-shadow: 0 8px 24px -12px rgba(74, 8, 16, 0.1);
+  overflow: hidden;
+  transition: transform 250ms ease, box-shadow 250ms ease, border-color 250ms ease;
+}
+
+.pillar-card:nth-child(4),
+.pillar-card:nth-child(5) {
+  grid-column: span 3;
+}
+
+.pillar-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold);
+  box-shadow: 0 18px 34px -14px rgba(74, 8, 16, 0.18);
+}
+
+.pillar-corner {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 4.5rem;
+  height: 4.5rem;
+  background: rgba(107, 15, 26, 0.04);
+  border-bottom-left-radius: 100%;
+  pointer-events: none;
+}
+
+.pillar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.15rem;
+}
+
+.pillar-num {
+  width: 2.85rem;
+  height: 2.85rem;
+  border-radius: 0.85rem;
+  background: var(--crimson);
+  color: var(--gold-light);
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.15rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 14px rgba(107, 15, 26, 0.22);
+}
+
+.pillar-icon {
+  color: var(--gold-dark);
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+.pillar-title {
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--crimson-dark);
+  margin: 0 0 0.5rem;
+  line-height: 1.35;
+}
+
+.pillar-desc {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+  line-height: 1.65;
+}
+
+/* ==========================================================================
+   6. CALON PRESIDEN & TIMBALAN PRESIDEN
+   ========================================================================== */
+.leadership-section {
+  background-color: var(--crimson-dark);
+  padding: 5rem 0;
+  border-top: 4px solid var(--gold);
+  border-bottom: 4px solid var(--gold);
+}
+
+.leadership-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.25rem;
+  padding-top: 1.5rem;
+  align-items: start;
+}
+
+.leadership-card {
+  position: relative;
+  border-radius: 1.65rem;
+  background: linear-gradient(180deg, var(--crimson) 0%, #3E060D 100%);
+  border: 2px solid rgba(212, 175, 55, 0.62);
+  box-shadow: 0 22px 44px -16px rgba(0, 0, 0, 0.45);
+  padding: 1.5rem 1.75rem 1.85rem;
+  text-align: center;
+  color: #FFFFFF;
+  transition: border-color 250ms ease, transform 250ms ease;
+}
+
+.leadership-card:hover {
+  border-color: var(--gold-light);
+}
+
+.leadership-top-bar {
+  position: absolute;
+  top: 0;
+  left: 1.5rem;
+  right: 1.5rem;
+  height: 4px;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(90deg, var(--gold-dark), var(--gold-light), var(--gold-dark));
+}
+
+.leadership-role-badge {
+  display: inline-block;
+  padding: 0.4rem 1.15rem;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--crimson-dark);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-top: 0.5rem;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+}
+
+.leadership-name {
+  font-family: var(--font-serif);
+  font-size: clamp(1.45rem, 2.5vw, 1.85rem);
+  font-weight: 700;
+  color: #FFFFFF;
+  margin: 1.25rem 0 0.35rem;
+}
+
+.leadership-subtitle {
+  margin: 0 0 1.25rem;
+  font-size: 0.85rem;
+  color: var(--gold-light);
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   7. CALON KERUSI FAKULTI & PENAPIS
+   ========================================================================== */
+.faculty-section {
+  padding: 5rem 0;
+}
+
+.faculty-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-bottom: 3rem;
+}
+
+.faculty-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.55rem 1.25rem;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 175, 55, 0.48);
+  background: #FFFFFF;
+  color: var(--crimson-dark);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, transform 200ms ease;
+}
+
+.faculty-tab:hover {
+  background: rgba(107, 15, 26, 0.08);
+  border-color: var(--gold);
+}
+
+.faculty-tab.is-active {
+  background: var(--crimson);
+  color: var(--gold-light);
+  border-color: var(--gold);
+  box-shadow: 0 8px 18px -6px rgba(74, 8, 16, 0.35);
+}
+
+.faculty-tab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.35rem;
+  height: 1.35rem;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  background: rgba(212, 175, 55, 0.22);
+  font-size: 0.72rem;
+}
+
+.faculty-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+}
+
+.faculty-group-header {
+  border-bottom: 2px solid rgba(212, 175, 55, 0.45);
+  padding-bottom: 0.85rem;
+  margin-bottom: 2.25rem;
+}
+
+.faculty-group-pill {
+  display: inline-block;
+  padding: 0.22rem 0.75rem;
+  border-radius: 999px;
+  background: var(--crimson);
+  color: var(--gold-light);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+}
+
+.faculty-group-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+  font-weight: 700;
+  color: var(--crimson-dark);
+  margin: 0;
+}
+
+.faculty-group-sub {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 0.98rem;
+  color: var(--ink-muted);
+}
+
+/* Grid Calon Fakulti (FESS 3 sebaris, FBA 2 berpusat, FCVAC 3 sebaris) */
+.faculty-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+  padding-top: 1.25rem;
+  align-items: start;
+}
+
+.faculty-grid--two {
+  grid-template-columns: repeat(2, minmax(0, 24.5rem));
+  justify-content: center;
+}
+
+/* Kad Calon Fakulti */
+.ornate-card {
+  position: relative;
+  border-radius: 1.5rem;
+  background: linear-gradient(180deg, #FFFFFF 0%, var(--ivory) 100%);
+  box-shadow: 0 10px 30px -12px rgba(74, 8, 16, 0.12), 0 0 0 1px rgba(212, 175, 55, 0.3);
+  padding: 1.15rem 1.35rem 1.45rem;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 250ms ease, transform 250ms ease;
+}
+
+.ornate-card:hover {
+  box-shadow: 0 20px 38px -14px rgba(74, 8, 16, 0.2), 0 0 0 1.5px rgba(212, 175, 55, 0.7);
+}
+
+.ornate-card.is-highlighted {
+  box-shadow: 0 0 0 3px var(--gold), 0 24px 44px -12px rgba(74, 8, 16, 0.28);
+}
+
+.card-faculty-tag {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 4;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: var(--crimson-dark);
+  color: var(--gold-light);
+  border: 1px solid rgba(212, 175, 55, 0.65);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.card-body {
+  margin-top: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-name {
+  font-family: var(--font-serif);
+  font-size: 1.28rem;
+  font-weight: 700;
+  color: var(--crimson-dark);
+  margin: 0 0 0.35rem;
+  line-height: 1.25;
+}
+
+.card-role-meta {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  margin: 0 0 0.9rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.24);
+}
+
+.candidate-branding {
+  margin: 0 0 0.95rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: 0.75rem;
+  background: rgba(212, 175, 55, 0.12);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+}
+
+.candidate-branding-title {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--crimson-dark);
+}
+
+.candidate-branding-slogan {
+  display: block;
+  font-size: 0.78rem;
+  font-style: italic;
+  color: var(--ink-muted);
+  margin-top: 0.15rem;
+}
+
+/* Butang & Accordion Manifesto */
+.manifesto-toggle-btn {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.75rem 1rem;
+  border-radius: 0.85rem;
+  background: var(--crimson);
+  color: var(--gold-light);
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  font-size: 0.875rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(74, 8, 16, 0.16);
+  transition: background-color 200ms ease, transform 200ms ease;
+}
+
+.manifesto-toggle-btn:hover {
+  background: var(--crimson-dark);
+}
+
+.manifesto-toggle-btn--gold {
+  background: var(--gold);
+  color: var(--crimson-dark);
+  border-color: var(--gold-light);
+}
+
+.manifesto-toggle-btn--gold:hover {
+  background: var(--gold-light);
+}
+
+.manifesto-toggle-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.chevron-icon {
+  width: 1.15rem;
+  height: 1.15rem;
+  transition: transform 280ms ease;
+}
+
+.chevron-icon.rotated {
+  transform: rotate(180deg);
+}
+
+.accordion-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 340ms cubic-bezier(0.4, 0, 0.2, 1), opacity 260ms ease;
+}
+
+.accordion-content.open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.accordion-inner {
+  overflow: hidden;
+}
+
+.manifesto-list {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  text-align: left;
+}
+
+.manifesto-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.78rem 0.85rem;
+  border-radius: 0.85rem;
+  background: #FFFFFF;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.manifesto-item--dark {
+  background: rgba(0, 0, 0, 0.28);
+  border-color: rgba(212, 175, 55, 0.28);
+  color: #F5F5F4;
+}
+
+.manifesto-item-num {
+  flex-shrink: 0;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 999px;
+  background: var(--crimson);
+  color: var(--gold-light);
+  font-size: 0.72rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.1rem;
+}
+
+.manifesto-item--dark .manifesto-item-num {
+  background: var(--gold);
+  color: var(--crimson-dark);
+}
+
+.manifesto-item-title {
+  display: block;
+  font-weight: 700;
+  color: var(--crimson-dark);
+  margin-bottom: 0.15rem;
+}
+
+.manifesto-item--dark .manifesto-item-title {
+  color: var(--gold-light);
+}
+
+.manifesto-item-desc {
+  margin: 0;
+}
+
+/* ==========================================================================
+   8. SEKSYEN PENUTUP & FOOTER
+   ========================================================================== */
+.closing-section {
+  padding: 4.5rem 1.25rem;
+  background: linear-gradient(180deg, var(--ivory) 0%, #EFE9DF 100%);
+  border-top: 1px solid rgba(212, 175, 55, 0.3);
+  text-align: center;
+}
+
+.closing-card {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 2.75rem 2rem;
+  border-radius: 1.75rem;
+  background: var(--crimson-dark);
+  color: #FFFFFF;
+  border: 2px solid rgba(212, 175, 55, 0.6);
+  box-shadow: 0 20px 40px -16px rgba(74, 8, 16, 0.35);
+}
+
+.closing-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  font-weight: 700;
+  margin: 0.5rem 0 0.9rem;
+}
+
+.closing-text {
+  margin: 0 auto 1.75rem;
+  max-width: 36rem;
+  color: #E7E5E4;
+  font-size: 0.96rem;
+  line-height: 1.7;
+}
+
+.site-footer {
+  background: #35050B;
+  color: #D6D3D1;
+  padding: 2.75rem 1.25rem;
+  border-top: 2px solid rgba(212, 175, 55, 0.45);
+  text-align: center;
+}
+
+.footer-logo-slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 3.5rem;
+  height: 3.5rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 0.85rem;
+  background: rgba(74, 8, 16, 0.8);
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  margin-bottom: 0.9rem;
+}
+
+.footer-logo-slot .party-logo-img {
+  max-height: 2.6rem;
+  width: auto;
+  object-fit: contain;
+}
+
+.footer-logo-slot .party-logo-fallback {
+  font-family: var(--font-serif);
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: 0.14em;
+  color: var(--gold-light);
+}
+
+.footer-title {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0 0 0.35rem;
+}
+
+.footer-meta {
+  font-size: 0.85rem;
+  color: #A8A29E;
+  margin: 0 0 0.75rem;
+}
+
+.footer-note {
+  max-width: 40rem;
+  margin: 0 auto;
+  font-size: 0.76rem;
+  color: #A8A29E;
+  line-height: 1.55;
+}

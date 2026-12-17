@@ -1,0 +1,206 @@
+/* ==========================================================================
+   ASPIRA — Reka Letak Responsif (320px hingga 1920px+)
+   ========================================================================== */
+
+@media (min-width: 961px) {
+  .mobile-drawer {
+    display: none !important;
+  }
+}
+
+/* Tablet & Skrin Sederhana (<= 1024px) */
+@media (max-width: 1024px) {
+  .pillars-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pillar-card,
+  .pillar-card:nth-child(4),
+  .pillar-card:nth-child(5) {
+    grid-column: span 1;
+  }
+
+  .pillar-card:nth-child(5) {
+    grid-column: span 2;
+  }
+
+  .faculty-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .faculty-grid--two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .showcase-stage {
+    grid-template-columns: minmax(220px, 280px) 1fr;
+    gap: 1.5rem;
+  }
+}
+
+/* Mudah Alih & Tablet Kecil (<= 960px untuk menu navigasi kemas dwibahasa) */
+@media (max-width: 960px) {
+  .nav-links,
+  .nav-cta {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 768px) {
+
+  .hero-section {
+    padding: 2.75rem 1.15rem 3rem;
+  }
+
+  .hero-logo-slot {
+    min-width: 5.5rem;
+    height: 5.5rem;
+    margin-bottom: 0;
+  }
+
+  .hero-logo-wrap {
+    margin-bottom: 1rem;
+  }
+
+  .showcase-section,
+  .pillars-section,
+  .leadership-section,
+  .faculty-section {
+    padding: 3.25rem 0;
+  }
+
+  .showcase-shell {
+    padding: 1.15rem;
+    border-radius: 1.35rem;
+  }
+
+  .showcase-stage {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    min-height: auto;
+  }
+
+  .showcase-portrait-col {
+    padding-top: 0.75rem;
+  }
+
+  .portrait-stage--compact {
+    max-width: 13.5rem;
+  }
+
+  .showcase-controls-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .showcase-nav-btns {
+    justify-content: center;
+  }
+
+  .leadership-grid {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .pillars-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pillar-card,
+  .pillar-card:nth-child(4),
+  .pillar-card:nth-child(5) {
+    grid-column: span 1;
+  }
+
+  .faculty-grid,
+  .faculty-grid--two {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+/* Telefon Pintar Kecil (<= 414px / 360px / 320px) */
+@media (max-width: 414px) {
+  .container-narrow,
+  .container-wide {
+    padding-inline: 0.9rem;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    width: 100%;
+  }
+
+  .leadership-card,
+  .ornate-card {
+    padding: 1rem 1rem 1.25rem;
+  }
+
+  .portrait-stage {
+    max-width: 15.25rem;
+  }
+
+  .portrait-stage--compact {
+    max-width: 12.25rem;
+  }
+
+  .faculty-tab {
+    padding: 0.5rem 0.95rem;
+    font-size: 0.78rem;
+  }
+
+  .closing-card {
+    padding: 2rem 1.2rem;
+  }
+}
+
+/* Telefon Pintar Sangat Kecil (<= 360px / 320px) */
+@media (max-width: 360px) {
+  .nav-inner {
+    gap: 0.5rem;
+  }
+
+  .nav-brand {
+    gap: 0.45rem;
+  }
+
+  .nav-brand-text {
+    font-size: 1rem;
+    letter-spacing: 0.05em;
+  }
+
+  .nav-actions {
+    gap: 0.4rem;
+  }
+
+  .lang-btn {
+    min-width: 38px;
+    padding: 0 0.45rem;
+    font-size: 0.72rem;
+  }
+
+  .showcase-item-desc {
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+
+  .showcase-nav-btns {
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .showcase-ctrl-btn {
+    padding: 0 0.55rem;
+    font-size: 0.76rem;
+    gap: 0.2rem;
+  }
+}

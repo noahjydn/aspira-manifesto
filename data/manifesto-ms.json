@@ -1,0 +1,407 @@
+{
+  "schemaVersion": "1.2",
+  "language": "ms",
+  "party": {
+    "name": "ASPIRA",
+    "logo": {
+      "preferred": "assets/images/party/aspira.png",
+      "fallback": "assets/images/party/aspira.jpg"
+    },
+    "manifestoTitle": "5 TERAS AKU JANJI",
+    "pillars": [
+      {
+        "id": "women-safety",
+        "title": "TERAS KESELAMATAN DAN PEMBELAAN WANITA",
+        "description": "Melindungi hak, maruah dan keselamatan mahasiswi serta memperjuangkan persekitaran kampus yang selamat."
+      },
+      {
+        "id": "freedom-of-expression",
+        "title": "TERAS KEBEBASAN BERSUARA",
+        "description": "Memartabatkan suara mahasiswa sebagai asas demokrasi dan keterbukaan dalam kehidupan kampus."
+      },
+      {
+        "id": "welfare-facilities",
+        "title": "TERAS KEBAJIKAN DAN KEMUDAHAN MAHASISWA",
+        "description": "Meringankan beban mahasiswa serta memperjuangkan kebajikan dan kemudahan yang memenuhi keperluan mereka."
+      },
+      {
+        "id": "health-wellbeing",
+        "title": "TERAS KESIHATAN & KESEJAHTERAAN",
+        "description": "Membina mahasiswa yang sihat dari aspek fizikal dan mental demi kesejahteraan kehidupan kampus."
+      },
+      {
+        "id": "sports-recreation",
+        "title": "TERAS SUKAN & REKREASI",
+        "description": "Menggalakkan budaya hidup aktif serta memperkukuh perpaduan dan hubungan dalam kalangan mahasiswa."
+      }
+    ]
+  },
+  "faculties": [
+    {
+      "code": "FESS",
+      "name": "FESS"
+    },
+    {
+      "code": "FBA",
+      "name": "Fakulti Perniagaan dan Perakaunan"
+    },
+    {
+      "code": "FCVAC",
+      "name": "Fakulti Komunikasi, Pengkomputeran dan Seni Visual"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "firdaus-narzari",
+      "name": "FIRDAUS NARZARI",
+      "category": "leadership",
+      "faculty": null,
+      "order": 1,
+      "role": "Calon Presiden",
+      "image": "FIRDAUS_NARZARI",
+      "manifesto": [
+        {
+          "id": "student-voices",
+          "title": "Pemerkasaan Suara Mahasiswa",
+          "description": "Memastikan suara, aduan dan permasalahan mahasiswa disampaikan terus kepada pihak pengurusan universiti, khususnya Hal Ehwal Pelajar (HEP), agar setiap isu diberikan perhatian sewajarnya."
+        },
+        {
+          "id": "health-initiatives",
+          "title": "Inisiatif Peduli Sihat",
+          "description": "Mengusahakan pelbagai program kesihatan dengan kerjasama pertubuhan bukan kerajaan (NGO), termasuk pemeriksaan kesihatan berkala, program derma darah dan saringan HIV."
+        },
+        {
+          "id": "sports-communities",
+          "title": "Pemerkasaan Komuniti Sukan",
+          "description": "Memperbanyakkan komuniti sukan dalam kalangan mahasiswa bagi mengeratkan hubungan, memperkukuh perpaduan dan menggalakkan amalan gaya hidup sihat."
+        }
+      ]
+    },
+    {
+      "id": "putra-ahmad-firdaus",
+      "name": "PUTRA AHMAD FIRDAUS",
+      "category": "leadership",
+      "faculty": null,
+      "order": 2,
+      "role": "Calon Timbalan Presiden",
+      "image": "PUTRA_AHMAD_FIRDAUS",
+      "manifesto": [
+        {
+          "id": "women-safety",
+          "title": "Keselamatan & Pembelaan Wanita",
+          "description": "Mengusahakan platform aduan gangguan seksual melalui Google Form dengan perlindungan kerahsiaan identiti pengadu serta mewujudkan pasukan sokongan psikososial bagi membantu mangsa."
+        },
+        {
+          "id": "food-bank",
+          "title": "Kebajikan & Kemudahan Mahasiswa",
+          "description": "Mewujudkan Food Bank Mahasiswa di kafeteria dan kolej kediaman bagi menyediakan makanan serta barangan keperluan asas kepada mahasiswa yang menghadapi kekangan kewangan."
+        },
+        {
+          "id": "sports-recreation",
+          "title": "Sukan & Rekreasi",
+          "description": "Mengusahakan Liga Fakulti melalui kejohanan bola sepak antara fakulti bagi mencungkil bakat dan mengeratkan hubungan mahasiswa, serta penganjuran Malam Santai sebagai platform jualan untuk membantu kelab dan persatuan."
+        }
+      ]
+    },
+    {
+      "id": "thabisha-bibi",
+      "name": "THABISHA BIBI",
+      "category": "faculty",
+      "faculty": "FESS",
+      "order": 3,
+      "role": "Calon Kerusi Fakulti",
+      "image": "THABISHA_BIBI",
+      "manifesto": [
+        {
+          "id": "welfare-basket",
+          "title": "Tabung & Bakul Prihatin Mahasiswa",
+          "description": "Menyediakan bantuan makanan, pakaian dan barangan keperluan asas kepada mahasiswa yang memerlukan melalui inisiatif sumbangan serta kerjasama pihak berkaitan."
+        },
+        {
+          "id": "residential-comfort",
+          "title": "Kolej Kediaman Lebih Selesa",
+          "description": "Memperjuangkan penambahbaikan kemudahan kolej kediaman termasuk dispenser air, kemudahan dobi dan penyelenggaraan fasiliti asas."
+        },
+        {
+          "id": "responsive-complaints",
+          "title": "Aduan Pantas, Tindakan Tuntas",
+          "description": "Memperkasakan saluran aduan mahasiswa yang mudah diakses, responsif dan sistematik bagi memastikan tindakan susulan dapat dilaksanakan dengan lebih cepat."
+        }
+      ]
+    },
+    {
+      "id": "zulwafi",
+      "name": "ZULWAFI",
+      "category": "faculty",
+      "faculty": "FESS",
+      "order": 4,
+      "role": "Calon Kerusi Fakulti",
+      "image": "ZULWAFI",
+      "manifesto": [
+        {
+          "id": "kayak-cabin",
+          "title": "Pengaktifan Semula Cabin Kayak",
+          "description": "Mengusahakan pengaktifan semula kawasan Cabin Kayak agar lebih bersih, terurus dan dapat dimanfaatkan oleh mahasiswa."
+        },
+        {
+          "id": "student-information",
+          "title": "Pemerkasaan Hebahan Maklumat Mahasiswa",
+          "description": "Memastikan maklumat berkaitan program, aktiviti universiti dan pengumuman penting disampaikan secara lebih cepat, tersusun dan mudah diakses."
+        },
+        {
+          "id": "campus-infrastructure",
+          "title": "Penambahbaikan Infrastruktur Kampus",
+          "description": "Memperjuangkan penyelenggaraan kemudahan asas seperti penghawa dingin, tandas dan dispenser air demi keselesaan mahasiswa."
+        }
+      ]
+    },
+    {
+      "id": "kyra-syazana",
+      "name": "KYRA SYAZANA",
+      "category": "faculty",
+      "faculty": "FESS",
+      "order": 5,
+      "role": "Calon Kerusi Fakulti",
+      "image": "KYRA_SYAZANA",
+      "manifesto": [
+        {
+          "id": "campus-lighting",
+          "title": "Pencahayaan dan Keselamatan Kampus",
+          "description": "Memperjuangkan pembaikan serta penambahan lampu jalan di lokasi strategik bagi meningkatkan keselamatan mahasiswa, khususnya pada waktu malam."
+        },
+        {
+          "id": "vending-machines",
+          "title": "Pemerkasaan Kemudahan Vending Machine",
+          "description": "Mengusahakan penyelenggaraan dan penambahan mesin layan diri di sekitar kampus serta kolej kediaman bagi memudahkan akses kepada makanan dan minuman."
+        },
+        {
+          "id": "cafeteria-menus",
+          "title": "Kepelbagaian Menu Kafeteria",
+          "description": "Mencadangkan pilihan makanan dan minuman yang lebih pelbagai, menarik dan berpatutan mengikut keperluan serta cita rasa mahasiswa."
+        }
+      ]
+    },
+    {
+      "id": "syairien-noriesya",
+      "name": "SYAIRIEN NORIESYA",
+      "category": "faculty",
+      "faculty": "FESS",
+      "order": 6,
+      "role": "Calon Kerusi Fakulti",
+      "image": "SYAIRIEN_NORIESYA",
+      "manifesto": [
+        {
+          "id": "women-safety",
+          "title": "Kesedaran dan Keselamatan Wanita",
+          "description": "Meningkatkan kesedaran mengenai keselamatan diri dan gangguan seksual melalui program pendidikan serta mencadangkan saluran aduan yang selamat dan sulit."
+        },
+        {
+          "id": "student-feedback",
+          "title": "Platform Suara Mahasiswa",
+          "description": "Menyediakan ruang komunikasi dua hala melalui platform maklum balas digital, kod QR dan sesi pertemuan bersama mahasiswa."
+        },
+        {
+          "id": "facilities-welfare",
+          "title": "Pemantauan Kemudahan dan Kebajikan Mahasiswa",
+          "description": "Memantau keadaan fasiliti kampus serta membawa isu kerosakan dan kekurangan kemudahan kepada pihak berkaitan untuk penambahbaikan."
+        }
+      ]
+    },
+    {
+      "id": "yugeneswary",
+      "name": "YUGENESWARY",
+      "category": "faculty",
+      "faculty": "FESS",
+      "order": 7,
+      "role": "Calon Kerusi Fakulti",
+      "image": "YUGENESWARY",
+      "manifesto": [
+        {
+          "id": "women-protection",
+          "title": "Keselamatan dan Perlindungan Wanita",
+          "description": "Mewujudkan saluran aduan sulit bagi membolehkan mahasiswa wanita melaporkan gangguan, mendapatkan bimbingan serta menyuarakan pandangan tanpa rasa takut."
+        },
+        {
+          "id": "saturday-transport",
+          "title": "Saturday Student Transportation (SST)",
+          "description": "Mencadangkan perkhidmatan bas setiap Sabtu dari UNISEL Bestari Jaya ke Ijok dengan tambang cadangan RM5 setiap perjalanan, di samping memperjuangkan pembelian tiket bas secara dalam talian."
+        },
+        {
+          "id": "campus-convenience",
+          "title": "Kebajikan dan Keselesaan Kampus",
+          "description": "Memperjuangkan penyelenggaraan kemudahan mesra mahasiswa, khususnya dispenser air dan fasiliti asas, melalui tindakan pembaikan yang lebih responsif."
+        }
+      ]
+    },
+    {
+      "id": "hazrul-haziq",
+      "name": "HAZRUL HAZIQ",
+      "category": "faculty",
+      "faculty": "FESS",
+      "order": 8,
+      "role": "Calon Kerusi Fakulti",
+      "image": "HAZIQ",
+      "branding": {
+        "name": "GAGASAN IHSAN 2027",
+        "slogan": "Berteraskan Nilai, Berkhidmat untuk Semua."
+      },
+      "manifesto": [
+        {
+          "id": "mosque-empowerment",
+          "title": "Pengimarahan dan Pemerkasaan Institusi Masjid",
+          "description": "Memperjuangkan penambahbaikan infrastruktur masjid melalui Masjid Lestari, kemudahan mesra muslimah dan OKU melalui Masjid Inklusif serta penyediaan sarapan percuma melalui Rezeki Subuh."
+        },
+        {
+          "id": "student-wellbeing",
+          "title": "Kesejahteraan Mahasiswa",
+          "description": "Memperkasa Gerobok Rezeki sedia ada serta mengusahakan bantuan kecemasan (SiswaCare), pinjaman peralatan (SiswaShare), bantuan keperluan peribadi (SiswaDignity) dan peluang pekerjaan sambilan dalam kampus (SiswaKerja)."
+        },
+        {
+          "id": "governance-sustainability",
+          "title": "Tadbir Urus dan Kelestarian",
+          "description": "Mengusahakan penyelamatan lebihan makanan (Rezeki Rescue), jaringan kerjasama dan penajaan (Rakan Ihsan), kajian keperluan mahasiswa melalui Indeks Kesejahteraan Mahasiswa serta pemantauan aduan secara sistematik (Suara Siswa)."
+        }
+      ]
+    },
+    {
+      "id": "yoshana-tharshini",
+      "name": "YOSHANA THARSHINI",
+      "category": "faculty",
+      "faculty": "FBA",
+      "order": 9,
+      "role": "Calon Kerusi Fakulti",
+      "image": "YOSHANA_THARSHINI",
+      "manifesto": [
+        {
+          "id": "student-welfare",
+          "title": "Kebajikan dan Kemudahan Mahasiswa",
+          "description": "Memberikan perhatian terhadap mahasiswa yang menghadapi kesulitan kewangan serta kekurangan keperluan pembelajaran."
+        },
+        {
+          "id": "voices-transparency",
+          "title": "Suara Mahasiswa dan Ketelusan",
+          "description": "Mewujudkan saluran aduan dan cadangan, memberikan perkembangan berkaitan isu yang dibangkitkan serta mengadakan sesi dialog bersama mahasiswa."
+        },
+        {
+          "id": "sports-recreation",
+          "title": "Pemerkasaan Sukan dan Rekreasi",
+          "description": "Menggalakkan aktiviti sukan antara fakulti, mencadangkan penganjuran kejohanan serta memperjuangkan penambahbaikan kemudahan dan peralatan sukan."
+        }
+      ]
+    },
+    {
+      "id": "izzat",
+      "name": "IZZAT",
+      "category": "faculty",
+      "faculty": "FBA",
+      "order": 10,
+      "role": "Calon Kerusi Fakulti",
+      "image": "IZZAT",
+      "manifesto": [
+        {
+          "id": "safe-campus",
+          "title": "Kampus Selamat",
+          "description": "Mewujudkan saluran aduan khas bagi kes gangguan seksual, buli dan ugutan supaya mahasiswa dapat membuat laporan dalam persekitaran yang selamat."
+        },
+        {
+          "id": "healthy-students",
+          "title": "Mahasiswa Sihat",
+          "description": "Memperjuangkan penambahan kemudahan dan peralatan sukan bagi menggalakkan gaya hidup aktif serta meningkatkan kesejahteraan fizikal dan mental mahasiswa."
+        },
+        {
+          "id": "responsive-welfare",
+          "title": "Kebajikan Responsif",
+          "description": "Mewujudkan saluran aduan khusus berkaitan kerosakan kemudahan kampus supaya permasalahan dapat disampaikan kepada pihak bertanggungjawab untuk tindakan penambahbaikan."
+        }
+      ]
+    },
+    {
+      "id": "nurul-izzah",
+      "name": "NURUL IZZAH",
+      "category": "faculty",
+      "faculty": "FCVAC",
+      "order": 11,
+      "role": "Calon Kerusi Fakulti",
+      "image": "NURUL_IZZAH",
+      "manifesto": [
+        {
+          "id": "women-necessities",
+          "title": "Penyediaan Keperluan Asas Wanita",
+          "description": "Mengusahakan penyediaan barangan keperluan wanita seperti tuala wanita di tandas perempuan bagi membantu mahasiswa yang memerlukannya."
+        },
+        {
+          "id": "vad-transport",
+          "title": "Kemudahan Pengangkutan VAD",
+          "description": "Memperjuangkan sistem pengangkutan yang lebih mudah, selesa dan sistematik bagi pergerakan mahasiswa ke dan dari Jabatan Seni Visual (VAD)."
+        },
+        {
+          "id": "food-transport",
+          "title": "Kemudahan Pengangkutan Makanan",
+          "description": "Mengusahakan penambahbaikan kemudahan penghantaran makanan bagi membantu mahasiswa yang mempunyai kekangan masa atau jarak perjalanan."
+        }
+      ]
+    },
+    {
+      "id": "kirthana",
+      "name": "KIRTHANA",
+      "category": "faculty",
+      "faculty": "FCVAC",
+      "order": 12,
+      "role": "Calon Kerusi Fakulti",
+      "image": "KIRTHANA",
+      "manifesto": [
+        {
+          "id": "student-safety",
+          "title": "Suara Mahasiswa dan Keselamatan",
+          "description": "Menyediakan platform aduan tanpa nama bagi membolehkan mahasiswa menyuarakan masalah, cadangan serta melaporkan isu keselamatan, gangguan dan kebajikan."
+        },
+        {
+          "id": "faculty-cleanliness",
+          "title": "Kebersihan dan Kemudahan FCVAC",
+          "description": "Memperjuangkan penambahbaikan kebersihan, penyelenggaraan tandas serta penjagaan fasiliti fakulti demi keselesaan mahasiswa."
+        },
+        {
+          "id": "sports-recreation",
+          "title": "Sukan dan Rekreasi",
+          "description": "Menggalakkan penganjuran lebih banyak aktiviti sukan dan rekreasi bagi meningkatkan penglibatan mahasiswa."
+        }
+      ]
+    },
+    {
+      "id": "lalith-kumar",
+      "name": "LALITH KUMAR",
+      "category": "faculty",
+      "faculty": "FCVAC",
+      "order": 13,
+      "role": "Calon Kerusi Fakulti",
+      "image": "LALITH_KUMAR",
+      "manifesto": [
+        {
+          "id": "student-representation",
+          "title": "Suara dan Perwakilan Mahasiswa",
+          "description": "Menyediakan saluran aduan, cadangan dan petisyen melalui kod QR serta membawa isu daripada ketiga-tiga jabatan kepada pihak pengurusan."
+        },
+        {
+          "id": "learning-environment",
+          "title": "Kemudahan dan Persekitaran Pembelajaran",
+          "description": "Memperjuangkan penambahbaikan akses kepada makmal komputer, studio, peralatan akademik dan bilik kuliah serta membawa isu berkaitan jadual pembelajaran."
+        },
+        {
+          "id": "student-transport",
+          "title": "Penambahbaikan Pengangkutan Mahasiswa",
+          "description": "Mengusahakan pengaktifan semula bas dalam kampus, mencadangkan perkhidmatan bas ke pekan Bestari Jaya serta memperjuangkan lanjutan waktu pembukaan laluan pintas ke Kampung Belakang."
+        },
+        {
+          "id": "mental-health",
+          "title": "Kebajikan dan Kesihatan Mental Mahasiswa",
+          "description": "Memperjuangkan kesejahteraan mahasiswa melalui kempen kesedaran pengurusan tekanan, keseimbangan akademik serta perhatian terhadap isu beban tugasan."
+        },
+        {
+          "id": "accountability",
+          "title": "Ketelusan dan Tanggungjawab",
+          "description": "Memberikan perkembangan berkaitan aduan mahasiswa, memastikan tindakan susulan serta menjalankan tanggungjawab perwakilan secara amanah, telus dan tanpa diskriminasi."
+        }
+      ]
+    }
+  ]
+}

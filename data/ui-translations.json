@@ -1,0 +1,298 @@
+{
+  "meta": {
+    "title": {
+      "ms": "ASPIRA — Manifesto Rasmi Pilihan Raya Kampus UNISEL 2026/2027",
+      "en": "ASPIRA — Official Manifesto UNISEL Campus Election 2026/2027"
+    },
+    "description": {
+      "ms": "Laman web manifesto rasmi ASPIRA bagi Pilihan Raya Kampus Majlis Perwakilan Pelajar UNISEL Sesi 2026/2027. Kenali 13 barisan calon dan 5 Teras Aku Janji.",
+      "en": "Official ASPIRA manifesto website for the UNISEL Student Representative Council Campus Election 2026/2027 Session. Meet the 13 candidates and Five Core Commitments."
+    }
+  },
+  "navigation": {
+    "ariaLabel": {
+      "ms": "Navigasi Utama",
+      "en": "Main Navigation"
+    },
+    "home": {
+      "ms": "Utama",
+      "en": "Home"
+    },
+    "candidates": {
+      "ms": "Kenali Calon",
+      "en": "Meet the Candidates"
+    },
+    "pillars": {
+      "ms": "5 Teras",
+      "en": "5 Pillars"
+    },
+    "leadership": {
+      "ms": "Majlis Tertinggi",
+      "en": "Executive Council"
+    },
+    "faculty": {
+      "ms": "Calon Fakulti",
+      "en": "Faculty Candidates"
+    },
+    "viewCandidatesCta": {
+      "ms": "Lihat Calon",
+      "en": "View Candidates"
+    },
+    "openMobileMenu": {
+      "ms": "Buka menu navigasi",
+      "en": "Open navigation menu"
+    },
+    "closeMobileMenu": {
+      "ms": "Tutup menu navigasi",
+      "en": "Close navigation menu"
+    },
+    "languageGroupAria": {
+      "ms": "Pemilihan Bahasa",
+      "en": "Language Selection"
+    }
+  },
+  "hero": {
+    "logoSubtext": {
+      "ms": "UNISEL 2026/2027",
+      "en": "UNISEL 2026/2027"
+    },
+    "badge": {
+      "ms": "Majlis Perwakilan Pelajar UNISEL • Pilihan Raya Kampus Sesi 2026/2027",
+      "en": "UNISEL Student Representative Council • Campus Election 2026/2027 Session"
+    },
+    "headlinePrefix": {
+      "ms": "Suara",
+      "en": "Voice of"
+    },
+    "headlineAccent1": {
+      "ms": "Warisan",
+      "en": "Heritage"
+    },
+    "headlineMiddle": {
+      "ms": "Langkah",
+      "en": "Stride of"
+    },
+    "headlineAccent2": {
+      "ms": "Mahasiswa",
+      "en": "Students"
+    },
+    "introduction": {
+      "ms": "Menjunjung adat dan jati diri, memperkasa kebajikan dan akademik. Bersama kita membina kampus yang lebih progresif, harmoni, dan inklusif untuk semua.",
+      "en": "Upholding heritage and identity while empowering student welfare and academics. Together we build a more progressive, harmonious, and inclusive campus for all."
+    },
+    "primaryCta": {
+      "ms": "Kenali Barisan Calon",
+      "en": "Meet the Candidates"
+    },
+    "secondaryCta": {
+      "ms": "Terokai 5 Teras Aku Janji",
+      "en": "Explore Five Core Commitments"
+    }
+  },
+  "sections": {
+    "showcaseEyebrow": {
+      "ms": "Pembentangan Calon ASPIRA",
+      "en": "ASPIRA Candidate Presentation"
+    },
+    "showcaseTitle": {
+      "ms": "KENALI BARISAN CALON ASPIRA",
+      "en": "MEET THE ASPIRA CANDIDATES"
+    },
+    "showcaseSubtitle": {
+      "ms": "Satu aspirasi, pelbagai suara, bersama memperjuangkan kesejahteraan mahasiswa.",
+      "en": "One aspiration, diverse voices, united in championing student well-being."
+    },
+    "pillarsEyebrow": {
+      "ms": "Komitmen Parti ASPIRA",
+      "en": "ASPIRA Party Commitments"
+    },
+    "pillarsSubtitle": {
+      "ms": "Lima teras utama yang menjadi tunjang perjuangan ASPIRA demi kebajikan, keselamatan dan kesejahteraan mahasiswa UNISEL.",
+      "en": "Five core pillars forming the foundation of ASPIRA's advocacy for the welfare, safety, and well-being of UNISEL students."
+    },
+    "leadershipEyebrow": {
+      "ms": "Peneraju Utama",
+      "en": "Principal Leadership"
+    },
+    "leadershipTitle": {
+      "ms": "Calon Presiden & Timbalan Presiden",
+      "en": "Presidential & Deputy Presidential Candidates"
+    },
+    "leadershipSubtitle": {
+      "ms": "Kepimpinan yang komited membawa suara mahasiswa terus kepada pihak pengurusan universiti.",
+      "en": "Leadership committed to conveying student voices directly to the university management."
+    },
+    "leadershipCandidateMeta": {
+      "ms": "Majlis Perwakilan Pelajar UNISEL • Sesi 2026/2027",
+      "en": "UNISEL Student Representative Council • 2026/2027 Session"
+    },
+    "facultyEyebrow": {
+      "ms": "Suara Setiap Fakulti",
+      "en": "Voice of Every Faculty"
+    },
+    "facultyTitle": {
+      "ms": "Calon Kerusi Fakulti",
+      "en": "Faculty Representative Candidates"
+    },
+    "facultySubtitle": {
+      "ms": "Tapis mengikut fakulti di bawah untuk meneliti komitmen manifesto setiap calon FESS, FBA dan FCVAC.",
+      "en": "Filter by faculty below to explore the manifesto commitments of each FESS, FBA, and FCVAC candidate."
+    },
+    "closingEyebrow": {
+      "ms": "Bersama Membina Kampus Sejahtera",
+      "en": "Together Building a Thriving Campus"
+    },
+    "closingTitle": {
+      "ms": "Aspirasi Mahasiswa, Amanah Bersama",
+      "en": "Student Aspirations, Shared Trust"
+    },
+    "closingDescription": {
+      "ms": "Teliti setiap teras dan cadangan manifesto yang dikemukakan oleh barisan calon ASPIRA bagi Pilihan Raya Kampus Sesi 2026/2027.",
+      "en": "Explore every pillar and manifesto proposal put forward by the ASPIRA candidate line-up for the 2026/2027 Campus Election."
+    },
+    "footerCouncilTitle": {
+      "ms": "ASPIRA • MAJLIS PERWAKILAN PELAJAR UNISEL",
+      "en": "ASPIRA • UNISEL STUDENT REPRESENTATIVE COUNCIL"
+    },
+    "footerMeta": {
+      "ms": "Laman Web Manifesto Rasmi • Pilihan Raya Kampus Sesi 2026/2027",
+      "en": "Official Manifesto Website • Campus Election 2026/2027 Session"
+    },
+    "footerDisclaimer": {
+      "ms": "Semua inisiatif dan cadangan di dalam laman web ini merupakan komitmen manifesto kempen calon dan bukan portal pentadbiran rasmi universiti.",
+      "en": "All initiatives and proposals on this website represent candidate campaign manifesto commitments and this is not an official university administrative portal."
+    }
+  },
+  "groups": {
+    "LEADERSHIP": {
+      "ms": "BARISAN CALON MAJLIS TERTINGGI",
+      "en": "EXECUTIVE COUNCIL CANDIDATES"
+    },
+    "FESS": {
+      "ms": "BARISAN CALON FESS",
+      "en": "FESS CANDIDATES"
+    },
+    "FBA": {
+      "ms": "BARISAN CALON FBA",
+      "en": "FBA CANDIDATES"
+    },
+    "FCVAC": {
+      "ms": "BARISAN CALON FCVAC",
+      "en": "FCVAC CANDIDATES"
+    }
+  },
+  "buttons": {
+    "readManifesto": {
+      "ms": "Baca Manifesto",
+      "en": "Read Manifesto"
+    },
+    "closeManifesto": {
+      "ms": "Tutup Manifesto",
+      "en": "Close Manifesto"
+    },
+    "viewFullManifesto": {
+      "ms": "Lihat Manifesto Penuh",
+      "en": "View Full Manifesto"
+    },
+    "replayShowcase": {
+      "ms": "Ulang Semula Showcase Calon",
+      "en": "Replay Candidate Showcase"
+    },
+    "backToTop": {
+      "ms": "Kembali ke Atas",
+      "en": "Back to Top"
+    }
+  },
+  "carousel": {
+    "regionLabel": {
+      "ms": "Showcase Barisan Calon ASPIRA",
+      "en": "ASPIRA Candidate Line-up Showcase"
+    },
+    "previousShort": {
+      "ms": "Sebelum",
+      "en": "Prev"
+    },
+    "nextShort": {
+      "ms": "Seterusnya",
+      "en": "Next"
+    },
+    "previous": {
+      "ms": "Calon Sebelumnya",
+      "en": "Previous Candidate"
+    },
+    "next": {
+      "ms": "Calon Seterusnya",
+      "en": "Next Candidate"
+    },
+    "pause": {
+      "ms": "Jeda",
+      "en": "Pause"
+    },
+    "play": {
+      "ms": "Main",
+      "en": "Play"
+    },
+    "pauseAria": {
+      "ms": "Jeda tayangan automatik calon",
+      "en": "Pause automatic candidate showcase"
+    },
+    "playAria": {
+      "ms": "Mainkan tayangan automatik calon",
+      "en": "Play automatic candidate showcase"
+    },
+    "dotsLabel": {
+      "ms": "Penunjuk slaid calon",
+      "en": "Candidate slide indicators"
+    },
+    "slideLabelPrefix": {
+      "ms": "Calon",
+      "en": "Candidate"
+    }
+  },
+  "filters": {
+    "ariaLabel": {
+      "ms": "Penapis Fakulti",
+      "en": "Faculty Filter"
+    },
+    "allFaculties": {
+      "ms": "SEMUA FAKULTI",
+      "en": "ALL FACULTIES"
+    },
+    "facultySeatBadge": {
+      "ms": "KERUSI FAKULTI",
+      "en": "FACULTY SEAT"
+    },
+    "candidatesUnit": {
+      "ms": "CALON",
+      "en": "CANDIDATES"
+    },
+    "pillarsCountLabel": {
+      "ms": "Teras",
+      "en": "Points"
+    }
+  },
+  "placeholders": {
+    "candidatePhoto": {
+      "ms": "Foto Calon",
+      "en": "Candidate Photo"
+    },
+    "portraitAltPrefix": {
+      "ms": "Potret rasmi",
+      "en": "Official portrait of"
+    },
+    "partyLogoAlt": {
+      "ms": "Logo Rasmi ASPIRA",
+      "en": "Official ASPIRA Logo"
+    }
+  },
+  "errors": {
+    "dataLoadTitle": {
+      "ms": "Pratonton Terhad Melalui Protokol file:// — Data Manifesto JSON Disekat Pelayar",
+      "en": "Limited Preview via file:// Protocol — Browser Blocked Manifesto JSON Files"
+    },
+    "dataLoadMessage": {
+      "ms": "Pelayar menyekat pemuatan data/manifesto-ms.json dan data/manifesto-en.json apabila index.html dibuka terus melalui file://. Untuk pratonton penuh dwibahasa, sila klik dua kali PREVIEW_LOCAL.bat (Windows), jalankan python -m http.server 8000, atau muat naik ke GitHub Pages.",
+      "en": "Your browser blocks loading data/manifesto-ms.json and data/manifesto-en.json when opening index.html directly via file://. For the full bilingual experience, double-click PREVIEW_LOCAL.bat (Windows), run python -m http.server 8000, or host on GitHub Pages."
+    }
+  }
+}

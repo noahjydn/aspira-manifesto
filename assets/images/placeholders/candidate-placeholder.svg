@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500" role="img" aria-label="Pemegang tempat potret calon">
+  <defs>
+    <linearGradient id="silGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8E1B2A" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#4A0810" stop-opacity="0.65"/>
+    </linearGradient>
+  </defs>
+  <circle cx="200" cy="178" r="66" fill="url(#silGrad)"/>
+  <path d="M84 440 C84 338 134 282 200 282 C266 282 316 338 316 440 L316 500 L84 500 Z" fill="url(#silGrad)"/>
+  <circle cx="200" cy="178" r="74" fill="none" stroke="#D4AF37" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="6 6"/>
+</svg>

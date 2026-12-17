@@ -1,0 +1,407 @@
+{
+  "schemaVersion": "1.2",
+  "language": "en",
+  "party": {
+    "name": "ASPIRA",
+    "logo": {
+      "preferred": "assets/images/party/aspira.png",
+      "fallback": "assets/images/party/aspira.jpg"
+    },
+    "manifestoTitle": "FIVE CORE COMMITMENTS",
+    "pillars": [
+      {
+        "id": "women-safety",
+        "title": "WOMEN’S SAFETY AND ADVOCACY",
+        "description": "Protect the rights, dignity and safety of female students and advocate for a safe campus environment."
+      },
+      {
+        "id": "freedom-of-expression",
+        "title": "FREEDOM OF EXPRESSION",
+        "description": "Uphold student voices as a foundation of democracy and openness in campus life."
+      },
+      {
+        "id": "welfare-facilities",
+        "title": "STUDENT WELFARE AND FACILITIES",
+        "description": "Ease students’ burdens and advocate for welfare support and facilities that meet their needs."
+      },
+      {
+        "id": "health-wellbeing",
+        "title": "HEALTH & WELL-BEING",
+        "description": "Promote students’ physical and mental health for a better quality of campus life."
+      },
+      {
+        "id": "sports-recreation",
+        "title": "SPORTS & RECREATION",
+        "description": "Encourage an active lifestyle and strengthen unity and relationships among students."
+      }
+    ]
+  },
+  "faculties": [
+    {
+      "code": "FESS",
+      "name": "FESS"
+    },
+    {
+      "code": "FBA",
+      "name": "Faculty of Business and Accountancy"
+    },
+    {
+      "code": "FCVAC",
+      "name": "Faculty of Communication, Computing and Visual Arts"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "firdaus-narzari",
+      "name": "FIRDAUS NARZARI",
+      "category": "leadership",
+      "faculty": null,
+      "order": 1,
+      "role": "Presidential Candidate",
+      "image": "FIRDAUS_NARZARI",
+      "manifesto": [
+        {
+          "id": "student-voices",
+          "title": "Empowering Student Voices",
+          "description": "Ensure that student voices, complaints and concerns are communicated directly to university management, particularly Student Affairs (HEP), so that every issue receives due attention."
+        },
+        {
+          "id": "health-initiatives",
+          "title": "Student Health Initiatives",
+          "description": "Work with non-governmental organisations (NGOs) to organise health initiatives, including regular medical check-ups, blood donation programmes and HIV screening."
+        },
+        {
+          "id": "sports-communities",
+          "title": "Strengthening Sports Communities",
+          "description": "Expand student sports communities to strengthen relationships, foster unity and encourage healthy lifestyles."
+        }
+      ]
+    },
+    {
+      "id": "putra-ahmad-firdaus",
+      "name": "PUTRA AHMAD FIRDAUS",
+      "category": "leadership",
+      "faculty": null,
+      "order": 2,
+      "role": "Deputy Presidential Candidate",
+      "image": "PUTRA_AHMAD_FIRDAUS",
+      "manifesto": [
+        {
+          "id": "women-safety",
+          "title": "Women’s Safety & Advocacy",
+          "description": "Work towards establishing a sexual harassment reporting channel through Google Forms that protects complainants’ identities, together with a psychosocial support team to assist victims."
+        },
+        {
+          "id": "food-bank",
+          "title": "Student Welfare & Facilities",
+          "description": "Establish student food banks in cafeterias and residential colleges to provide food and basic necessities to students facing financial difficulties."
+        },
+        {
+          "id": "sports-recreation",
+          "title": "Sports & Recreation",
+          "description": "Work towards an inter-faculty football league to discover talent and strengthen student relationships, as well as organising Malam Santai as a sales platform to support clubs and societies."
+        }
+      ]
+    },
+    {
+      "id": "thabisha-bibi",
+      "name": "THABISHA BIBI",
+      "category": "faculty",
+      "faculty": "FESS",
+      "order": 3,
+      "role": "Faculty Representative Candidate",
+      "image": "THABISHA_BIBI",
+      "manifesto": [
+        {
+          "id": "welfare-basket",
+          "title": "Student Care Fund & Welfare Basket",
+          "description": "Provide food, clothing and basic necessities to students in need through donation initiatives and cooperation with relevant parties."
+        },
+        {
+          "id": "residential-comfort",
+          "title": "More Comfortable Residential Colleges",
+          "description": "Advocate for improvements to residential college facilities, including water dispensers, laundry facilities and maintenance of basic amenities."
+        },
+        {
+          "id": "responsive-complaints",
+          "title": "Prompt Complaints, Effective Action",
+          "description": "Strengthen accessible, responsive and systematic student complaint channels to enable faster follow-up action."
+        }
+      ]
+    },
+    {
+      "id": "zulwafi",
+      "name": "ZULWAFI",
+      "category": "faculty",
+      "faculty": "FESS",
+      "order": 4,
+      "role": "Faculty Representative Candidate",
+      "image": "ZULWAFI",
+      "manifesto": [
+        {
+          "id": "kayak-cabin",
+          "title": "Revitalising the Kayak Cabin",
+          "description": "Work towards revitalising the Kayak Cabin area so that it is cleaner, better maintained and available for student use."
+        },
+        {
+          "id": "student-information",
+          "title": "Improving Student Communications",
+          "description": "Ensure information on programmes, university activities and important announcements is shared more promptly, systematically and accessibly."
+        },
+        {
+          "id": "campus-infrastructure",
+          "title": "Improving Campus Infrastructure",
+          "description": "Advocate for the maintenance of basic amenities such as air conditioning, toilets and water dispensers to improve student comfort."
+        }
+      ]
+    },
+    {
+      "id": "kyra-syazana",
+      "name": "KYRA SYAZANA",
+      "category": "faculty",
+      "faculty": "FESS",
+      "order": 5,
+      "role": "Faculty Representative Candidate",
+      "image": "KYRA_SYAZANA",
+      "manifesto": [
+        {
+          "id": "campus-lighting",
+          "title": "Campus Lighting and Safety",
+          "description": "Advocate for repairing and installing street lights at strategic locations to improve student safety, particularly at night."
+        },
+        {
+          "id": "vending-machines",
+          "title": "Improving Vending Machine Facilities",
+          "description": "Work towards maintaining and increasing the number of vending machines around campus and residential colleges to improve access to food and drinks."
+        },
+        {
+          "id": "cafeteria-menus",
+          "title": "More Varied Cafeteria Menus",
+          "description": "Propose a wider variety of appealing and affordable food and drink options that meet students’ needs and preferences."
+        }
+      ]
+    },
+    {
+      "id": "syairien-noriesya",
+      "name": "SYAIRIEN NORIESYA",
+      "category": "faculty",
+      "faculty": "FESS",
+      "order": 6,
+      "role": "Faculty Representative Candidate",
+      "image": "SYAIRIEN_NORIESYA",
+      "manifesto": [
+        {
+          "id": "women-safety",
+          "title": "Women’s Safety and Awareness",
+          "description": "Raise awareness of personal safety and sexual harassment through educational programmes and propose a safe, confidential reporting channel."
+        },
+        {
+          "id": "student-feedback",
+          "title": "Student Voice Platform",
+          "description": "Provide two-way communication through digital feedback platforms, QR codes and meetings with students."
+        },
+        {
+          "id": "facilities-welfare",
+          "title": "Monitoring Facilities and Student Welfare",
+          "description": "Monitor campus facilities and raise issues concerning damage and inadequate amenities with the relevant parties for improvement."
+        }
+      ]
+    },
+    {
+      "id": "yugeneswary",
+      "name": "YUGENESWARY",
+      "category": "faculty",
+      "faculty": "FESS",
+      "order": 7,
+      "role": "Faculty Representative Candidate",
+      "image": "YUGENESWARY",
+      "manifesto": [
+        {
+          "id": "women-protection",
+          "title": "Women’s Safety and Protection",
+          "description": "Establish a confidential reporting channel where female students can report harassment, seek guidance and express their concerns and suggestions without fear."
+        },
+        {
+          "id": "saturday-transport",
+          "title": "Saturday Student Transportation (SST)",
+          "description": "Propose a Saturday bus service from UNISEL Bestari Jaya to Ijok at a proposed fare of RM5 per trip, while advocating for online bus ticket purchases."
+        },
+        {
+          "id": "campus-convenience",
+          "title": "Student Welfare and Campus Convenience",
+          "description": "Advocate for better maintenance of student-friendly facilities, particularly water dispensers and basic amenities, through more responsive repair action."
+        }
+      ]
+    },
+    {
+      "id": "hazrul-haziq",
+      "name": "HAZRUL HAZIQ",
+      "category": "faculty",
+      "faculty": "FESS",
+      "order": 8,
+      "role": "Faculty Representative Candidate",
+      "image": "HAZIQ",
+      "branding": {
+        "name": "GAGASAN IHSAN 2027",
+        "slogan": "Grounded in Values, Serving All."
+      },
+      "manifesto": [
+        {
+          "id": "mosque-empowerment",
+          "title": "Mosque Revitalisation and Institutional Empowerment",
+          "description": "Advocate for mosque infrastructure improvements through Masjid Lestari, facilities that better accommodate Muslim women and persons with disabilities through Masjid Inklusif, and free breakfast through Rezeki Subuh."
+        },
+        {
+          "id": "student-wellbeing",
+          "title": "Student Well-being",
+          "description": "Strengthen the existing Gerobok Rezeki initiative and work towards emergency assistance (SiswaCare), equipment lending (SiswaShare), personal necessities support (SiswaDignity) and part-time employment opportunities on campus (SiswaKerja)."
+        },
+        {
+          "id": "governance-sustainability",
+          "title": "Governance and Sustainability",
+          "description": "Work towards surplus food rescue (Rezeki Rescue), partnership and sponsorship networks (Rakan Ihsan), assessment of student needs through the Student Well-being Index (Indeks Kesejahteraan Mahasiswa), and systematic complaint monitoring (Suara Siswa)."
+        }
+      ]
+    },
+    {
+      "id": "yoshana-tharshini",
+      "name": "YOSHANA THARSHINI",
+      "category": "faculty",
+      "faculty": "FBA",
+      "order": 9,
+      "role": "Faculty Representative Candidate",
+      "image": "YOSHANA_THARSHINI",
+      "manifesto": [
+        {
+          "id": "student-welfare",
+          "title": "Student Welfare and Facilities",
+          "description": "Give attention to students facing financial difficulties or lacking essential learning resources."
+        },
+        {
+          "id": "voices-transparency",
+          "title": "Student Voices and Transparency",
+          "description": "Establish channels for complaints and suggestions, provide updates on issues raised and hold dialogue sessions with students."
+        },
+        {
+          "id": "sports-recreation",
+          "title": "Strengthening Sports and Recreation",
+          "description": "Encourage inter-faculty sports activities, propose tournaments and advocate for improved sports facilities and equipment."
+        }
+      ]
+    },
+    {
+      "id": "izzat",
+      "name": "IZZAT",
+      "category": "faculty",
+      "faculty": "FBA",
+      "order": 10,
+      "role": "Faculty Representative Candidate",
+      "image": "IZZAT",
+      "manifesto": [
+        {
+          "id": "safe-campus",
+          "title": "Safe Campus",
+          "description": "Establish a dedicated reporting channel for sexual harassment, bullying and threats so that students can report incidents in a safe environment."
+        },
+        {
+          "id": "healthy-students",
+          "title": "Healthy Students",
+          "description": "Advocate for additional sports facilities and equipment to encourage active lifestyles and improve students’ physical and mental well-being."
+        },
+        {
+          "id": "responsive-welfare",
+          "title": "Responsive Student Welfare",
+          "description": "Establish a dedicated complaint channel for damaged campus facilities so that issues can be communicated to the responsible parties for corrective action."
+        }
+      ]
+    },
+    {
+      "id": "nurul-izzah",
+      "name": "NURUL IZZAH",
+      "category": "faculty",
+      "faculty": "FCVAC",
+      "order": 11,
+      "role": "Faculty Representative Candidate",
+      "image": "NURUL_IZZAH",
+      "manifesto": [
+        {
+          "id": "women-necessities",
+          "title": "Essential Supplies for Women",
+          "description": "Work towards providing essential supplies for women, such as sanitary pads, in female toilets for students who need them."
+        },
+        {
+          "id": "vad-transport",
+          "title": "VAD Transport Facilities",
+          "description": "Advocate for a more convenient, comfortable and systematic transport service for students travelling to and from the Visual Arts Department (VAD)."
+        },
+        {
+          "id": "food-transport",
+          "title": "Food Delivery Facilities",
+          "description": "Work towards improving food delivery arrangements to assist students facing time or travel-distance constraints."
+        }
+      ]
+    },
+    {
+      "id": "kirthana",
+      "name": "KIRTHANA",
+      "category": "faculty",
+      "faculty": "FCVAC",
+      "order": 12,
+      "role": "Faculty Representative Candidate",
+      "image": "KIRTHANA",
+      "manifesto": [
+        {
+          "id": "student-safety",
+          "title": "Student Voices and Safety",
+          "description": "Provide an anonymous reporting platform for students to express concerns, submit suggestions and report safety, harassment and welfare issues."
+        },
+        {
+          "id": "faculty-cleanliness",
+          "title": "FCVAC Cleanliness and Facilities",
+          "description": "Advocate for improved cleanliness, toilet maintenance and upkeep of faculty facilities for student comfort."
+        },
+        {
+          "id": "sports-recreation",
+          "title": "Sports and Recreation",
+          "description": "Encourage more sports and recreational activities to increase student participation."
+        }
+      ]
+    },
+    {
+      "id": "lalith-kumar",
+      "name": "LALITH KUMAR",
+      "category": "faculty",
+      "faculty": "FCVAC",
+      "order": 13,
+      "role": "Faculty Representative Candidate",
+      "image": "LALITH_KUMAR",
+      "manifesto": [
+        {
+          "id": "student-representation",
+          "title": "Student Voices and Representation",
+          "description": "Provide a QR-code channel for complaints, suggestions and petitions, and bring issues from all three departments to management."
+        },
+        {
+          "id": "learning-environment",
+          "title": "Learning Facilities and Environment",
+          "description": "Advocate for better access to computer labs, studios, academic equipment and lecture rooms, and raise issues relating to class schedules."
+        },
+        {
+          "id": "student-transport",
+          "title": "Improving Student Transport",
+          "description": "Work towards restoring the campus bus service, propose a bus service to Bestari Jaya town and advocate for longer opening hours for the shortcut to Kampung Belakang."
+        },
+        {
+          "id": "mental-health",
+          "title": "Student Welfare and Mental Health",
+          "description": "Advocate for student well-being through stress management awareness campaigns, academic balance and attention to assignment workload issues."
+        },
+        {
+          "id": "accountability",
+          "title": "Transparency and Accountability",
+          "description": "Provide updates on student complaints, ensure follow-up action and carry out representative duties with integrity, transparency and without discrimination."
+        }
+      ]
+    }
+  ]
+}
