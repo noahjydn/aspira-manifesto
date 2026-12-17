@@ -21,13 +21,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
 
   <!-- Stylesheet Produksi Tempatan -->
-  <link rel="stylesheet" href="assets/css/main.css?v=1.7" />
+  <link rel="stylesheet" href="assets/css/main.css?v=1.7.1" />
   <link rel="stylesheet" href="assets/css/animations.css?v=1.7" />
-  <link rel="stylesheet" href="assets/css/responsive.css?v=1.7" />
+  <link rel="stylesheet" href="assets/css/responsive.css?v=1.7.1" />
 </head>
 <body>
-  <!-- 1. BAR NAVIGASI -->
-  <nav class="site-nav" aria-label="Navigasi Utama">
+  <!-- 1. PENGEPALA LAMAN -->
+  <header class="site-nav">
     <div class="container-wide nav-inner">
       <a href="#pengenalan" class="nav-brand">
         <span class="nav-logo-slot" data-party-logo-slot>
@@ -37,58 +37,19 @@
         <span class="nav-brand-text gold-gradient-text">ASPIRA</span>
       </a>
 
-      <div class="nav-links">
-        <a href="#pengenalan" class="nav-link" data-ui-key="navigation.home">Utama</a>
-        <a href="#kenali-calon" class="nav-link" data-ui-key="navigation.candidates">Kenali Calon</a>
-        <a href="#teras" class="nav-link" data-ui-key="navigation.pillars">5 Teras</a>
-        <a href="#calon-tertinggi" class="nav-link" data-ui-key="navigation.leadership">Majlis Tertinggi</a>
-        <a href="#calon-fakulti" class="nav-link" data-ui-key="navigation.faculty">Calon Fakulti</a>
-      </div>
-
-      <div class="nav-actions">
-        <!-- Penukar Bahasa Dwibahasa (Sentiasa kelihatan pada desktop & mudah alih) -->
-        <div
-          id="lang-switcher"
-          class="lang-switcher"
-          role="group"
-          data-active-lang="ms"
-          data-ui-aria-key="navigation.languageGroupAria"
-          aria-label="Pemilihan Bahasa">
-          <span class="lang-slider" aria-hidden="true"></span>
-          <button type="button" class="lang-btn is-active" data-lang="ms" aria-pressed="true">BM</button>
-          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
-        </div>
-
-        <a href="#kenali-calon" class="nav-cta" data-ui-key="navigation.viewCandidatesCta">Lihat Calon</a>
-
-        <button
-          type="button"
-          id="mobile-menu-btn"
-          class="mobile-menu-btn"
-          aria-expanded="false"
-          aria-controls="mobile-drawer"
-          data-ui-aria-key="navigation.openMobileMenu"
-          aria-label="Buka menu navigasi">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <line x1="3" y1="6" x2="21" y2="6" />
-            <line x1="3" y1="12" x2="21" y2="12" />
-            <line x1="3" y1="18" x2="21" y2="18" />
-          </svg>
-        </button>
+      <div
+        id="lang-switcher"
+        class="lang-switcher"
+        role="group"
+        data-active-lang="ms"
+        data-ui-aria-key="navigation.languageGroupAria"
+        aria-label="Pemilihan Bahasa">
+        <span class="lang-slider" aria-hidden="true"></span>
+        <button type="button" class="lang-btn is-active" data-lang="ms" aria-pressed="true">BM</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
       </div>
     </div>
-
-    <!-- Menu Mudah Alih -->
-    <div id="mobile-drawer" class="mobile-drawer">
-      <div class="mobile-drawer-links">
-        <a href="#pengenalan" class="mobile-drawer-link" data-ui-key="navigation.home">Utama</a>
-        <a href="#kenali-calon" class="mobile-drawer-link" data-ui-key="navigation.candidates">Kenali Calon</a>
-        <a href="#teras" class="mobile-drawer-link" data-ui-key="navigation.pillars">5 Teras</a>
-        <a href="#calon-tertinggi" class="mobile-drawer-link" data-ui-key="navigation.leadership">Majlis Tertinggi</a>
-        <a href="#calon-fakulti" class="mobile-drawer-link" data-ui-key="navigation.faculty">Calon Fakulti</a>
-      </div>
-    </div>
-  </nav>
+  </header>
 
   <main>
     <!-- 2. PENGENALAN PARTI & BAHAGIAN HERO -->
@@ -273,7 +234,7 @@
           <!-- Dijana oleh main.js -->
         </div>
 
-        <div id="faculty-candidates-container" class="faculty-groups">
+        <div id="faculty-candidates-container">
           <!-- Dijana oleh main.js -->
         </div>
       </div>
@@ -314,6 +275,6 @@
   <script src="assets/js/i18n.js"></script>
   <script src="assets/js/data-loader.js?v=1.7"></script>
   <script src="assets/js/showcase.js?v=1.7"></script>
-  <script src="assets/js/main.js?v=1.7"></script>
+  <script src="assets/js/main.js?v=1.7.1"></script>
 </body>
 </html>

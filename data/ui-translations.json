@@ -10,42 +10,6 @@
     }
   },
   "navigation": {
-    "ariaLabel": {
-      "ms": "Navigasi Utama",
-      "en": "Main Navigation"
-    },
-    "home": {
-      "ms": "Utama",
-      "en": "Home"
-    },
-    "candidates": {
-      "ms": "Kenali Calon",
-      "en": "Meet the Candidates"
-    },
-    "pillars": {
-      "ms": "5 Teras",
-      "en": "5 Pillars"
-    },
-    "leadership": {
-      "ms": "Majlis Tertinggi",
-      "en": "Executive Council"
-    },
-    "faculty": {
-      "ms": "Calon Fakulti",
-      "en": "Faculty Candidates"
-    },
-    "viewCandidatesCta": {
-      "ms": "Lihat Calon",
-      "en": "View Candidates"
-    },
-    "openMobileMenu": {
-      "ms": "Buka menu navigasi",
-      "en": "Open navigation menu"
-    },
-    "closeMobileMenu": {
-      "ms": "Tutup menu navigasi",
-      "en": "Close navigation menu"
-    },
     "languageGroupAria": {
       "ms": "Pemilihan Bahasa",
       "en": "Language Selection"

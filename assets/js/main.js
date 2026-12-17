@@ -28,15 +28,6 @@
       }
     },
     navigation: {
-      ariaLabel: { ms: 'Navigasi Utama', en: 'Main Navigation' },
-      home: { ms: 'Utama', en: 'Home' },
-      candidates: { ms: 'Kenali Calon', en: 'Meet the Candidates' },
-      pillars: { ms: '5 Teras', en: '5 Pillars' },
-      leadership: { ms: 'Majlis Tertinggi', en: 'Executive Council' },
-      faculty: { ms: 'Calon Fakulti', en: 'Faculty Candidates' },
-      viewCandidatesCta: { ms: 'Lihat Calon', en: 'View Candidates' },
-      openMobileMenu: { ms: 'Buka menu navigasi', en: 'Open navigation menu' },
-      closeMobileMenu: { ms: 'Tutup menu navigasi', en: 'Close navigation menu' },
       languageGroupAria: { ms: 'Pemilihan Bahasa', en: 'Language Selection' }
     },
     hero: {
@@ -123,6 +114,8 @@
   }
 
   let activeFacultyFilter = 'ALL';
+  /** @type {string[] | null} */
+  let facultyPresentationOrder = null;
   let dataLoadFailed = false;
   /** @type {Set<string>} */
   const expandedPanels = new Set();
@@ -232,9 +225,6 @@
     const loader = winApi().ASPIRA_LOADER;
     const i18n = winApi().ASPIRA_I18N;
     const manifestoData = loader ? loader.getManifestoData() : null;
-
-    const navEl = document.querySelector('.site-nav');
-    if (navEl) navEl.setAttribute('aria-label', i18n.ui('navigation.ariaLabel', 'Navigasi Utama'));
 
     document.querySelectorAll('[data-ui-key]').forEach((el) => {
       if (!(el instanceof HTMLElement)) return;
@@ -489,6 +479,132 @@
     });
   }
 
+  /** @param {any[]} candidates */
+  function getShuffledFacultyCandidates(candidates) {
+    const candidatesById = new Map(candidates.map((candidate) => [candidate.id, candidate]));
+    if (facultyPresentationOrder === null) {
+      // Simpan susunan ID halaman. Ambil teks daripada data bahasa semasa.
+      const ids = [...candidatesById.keys()];
+      for (let last = ids.length - 1; last > 0; last -= 1) {
+        const selected = Math.floor(Math.random() * (last + 1));
+        [ids[last], ids[selected]] = [ids[selected], ids[last]];
+      }
+      facultyPresentationOrder = ids;
+    }
+    return facultyPresentationOrder.map((id) => candidatesById.get(id)).filter(Boolean);
+  }
+
+  /**
+   * @param {any} candidate
+   * @param {string} facultyName
+   * @param {'h3' | 'h4'} headingTag
+   */
+  function createFacultyCandidateCard(candidate, facultyName, headingTag) {
+    const { ASPIRA_LOADER: loader, ASPIRA_I18N: i18n } = winApi();
+    const panelId = `manifesto-panel-${candidate.id}`;
+    const isOpen = expandedPanels.has(panelId);
+
+    const card = document.createElement('article');
+    card.id = `card-${candidate.id}`;
+    card.className = 'ornate-card';
+
+    const tag = document.createElement('span');
+    tag.className = 'card-faculty-tag';
+    tag.textContent = candidate.faculty;
+
+    const portrait = createPortraitElement(candidate, true, true);
+
+    const body = document.createElement('div');
+    body.className = 'card-body';
+
+    const heading = document.createElement(headingTag);
+    heading.className = 'card-name';
+    heading.textContent = candidate.name;
+
+    const roleMeta = document.createElement('p');
+    roleMeta.className = 'card-role-meta';
+    roleMeta.textContent = `${candidate.role} • ${facultyName}`;
+
+    body.appendChild(heading);
+    body.appendChild(roleMeta);
+
+    if (candidate.branding && candidate.branding.name) {
+      const externalUrl = loader.getExternalManifestoUrl(candidate);
+      const brandingBox = document.createElement(externalUrl ? 'a' : 'div');
+      brandingBox.className = 'candidate-branding';
+
+      const bTitle = document.createElement('span');
+      bTitle.className = 'candidate-branding-title';
+      bTitle.textContent = candidate.branding.name;
+      brandingBox.appendChild(bTitle);
+
+      if (candidate.branding.slogan) {
+        const bSlogan = document.createElement('span');
+        bSlogan.className = 'candidate-branding-slogan';
+        bSlogan.textContent = candidate.branding.slogan;
+        brandingBox.appendChild(bSlogan);
+      }
+      if (brandingBox instanceof HTMLAnchorElement) {
+        const action = i18n.ui('buttons.exploreExternalManifesto', 'Terokai Manifesto Lengkap');
+        const opensInNewTab = i18n.ui('buttons.opensInNewTab', 'dibuka dalam tab baharu');
+        brandingBox.classList.add('candidate-branding--link');
+        brandingBox.href = externalUrl;
+        brandingBox.target = '_blank';
+        brandingBox.rel = 'noopener noreferrer';
+        brandingBox.setAttribute('aria-label', `${action} — ${candidate.branding.name} (${opensInNewTab})`);
+
+        const actionText = document.createElement('span');
+        actionText.className = 'manifesto-external-action';
+        const icon = document.createElement('span');
+        icon.setAttribute('aria-hidden', 'true');
+        icon.textContent = '↗';
+        actionText.append(action, icon);
+        brandingBox.appendChild(actionText);
+      }
+      body.appendChild(brandingBox);
+    }
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'manifesto-toggle-btn';
+    btn.setAttribute('aria-expanded', String(isOpen));
+    btn.setAttribute('aria-controls', panelId);
+    btn.dataset.accordionTarget = panelId;
+    btn.dataset.manifestoCount = String(candidate.manifesto.length);
+
+    const labelWrap = document.createElement('span');
+    labelWrap.className = 'manifesto-toggle-label';
+    labelWrap.appendChild(createScrollIcon());
+    const labelText = document.createElement('span');
+    labelText.className = 'manifesto-toggle-text';
+    labelText.textContent = getAccordionLabel(candidate.manifesto.length, isOpen);
+    labelWrap.appendChild(labelText);
+
+    const chevron = createChevronIcon();
+    if (isOpen) chevron.classList.add('rotated');
+
+    btn.appendChild(labelWrap);
+    btn.appendChild(chevron);
+
+    const panel = document.createElement('div');
+    panel.id = panelId;
+    panel.className = `accordion-content ${isOpen ? 'open' : ''}`;
+    const inner = document.createElement('div');
+    inner.className = 'accordion-inner';
+    inner.appendChild(createManifestoListElement(candidate.manifesto, false));
+    panel.appendChild(inner);
+
+    body.appendChild(btn);
+    body.appendChild(panel);
+
+    card.appendChild(tag);
+    card.appendChild(portrait);
+    card.appendChild(body);
+
+    loader.hydrateCandidatePortrait(portrait, candidate);
+    return card;
+  }
+
   /** @param {string} filterCode */
   function renderFacultyCandidates(filterCode) {
     const container = document.getElementById('faculty-candidates-container');
@@ -497,172 +613,55 @@
     const data = loader ? loader.getManifestoData() : null;
     if (!container || !data || !Array.isArray(data.faculties)) return;
 
-    activeFacultyFilter = filterCode;
-    const visibleFaculties =
-      filterCode === 'ALL'
-        ? data.faculties
-        : data.faculties.filter(
-            /** @param {any} f */
-            (f) => f.code === filterCode
-          );
+    const facultiesByCode = new Map(data.faculties.map((faculty) => [faculty.code, faculty]));
+    const faculty = facultiesByCode.get(filterCode);
+    activeFacultyFilter = faculty ? faculty.code : 'ALL';
 
-    container.innerHTML = '';
+    const facultyCandidates = data.candidates.filter((candidate) => candidate.category === 'faculty');
+    const members = faculty
+      ? facultyCandidates.filter((candidate) => candidate.faculty === faculty.code)
+      : getShuffledFacultyCandidates(facultyCandidates);
 
-    visibleFaculties.forEach(
-      /** @param {any} facultyObj */
-      (facultyObj) => {
-        const code = facultyObj.code;
-        const facultyName = facultyObj.name || code;
-        const members = data.candidates.filter(
-          /** @param {any} c */
-          (c) => c.faculty === code
-        );
-        if (!members.length) return;
+    const grid = document.createElement('div');
+    grid.className = 'faculty-grid';
+    grid.classList.add(faculty && members.length === 2 ? 'faculty-grid--two' : 'faculty-grid--centred');
+    const headingTag = faculty ? 'h4' : 'h3';
+    members.forEach((candidate) => {
+      const facultyName = facultiesByCode.get(candidate.faculty)?.name || candidate.faculty;
+      grid.appendChild(createFacultyCandidateCard(candidate, facultyName, headingTag));
+    });
 
-        const section = document.createElement('section');
-        section.className = 'faculty-group faculty-group-enter';
-        section.setAttribute('aria-labelledby', `heading-faculty-${code}`);
+    if (faculty) {
+      const section = document.createElement('section');
+      section.className = 'faculty-group faculty-group-enter';
+      const headingId = `heading-faculty-${faculty.code}`;
+      section.setAttribute('aria-labelledby', headingId);
 
-        const header = document.createElement('div');
-        header.className = 'faculty-group-header';
+      const header = document.createElement('div');
+      header.className = 'faculty-group-header';
 
-        const pill = document.createElement('span');
-        pill.className = 'faculty-group-pill';
-        pill.textContent = `${i18n.ui('filters.facultySeatBadge', 'KERUSI FAKULTI')} • ${members.length} ${i18n.ui('filters.candidatesUnit', 'CALON')}`;
+      const pill = document.createElement('span');
+      pill.className = 'faculty-group-pill';
+      pill.textContent = `${i18n.ui('filters.facultySeatBadge', 'KERUSI FAKULTI')} • ${members.length} ${i18n.ui('filters.candidatesUnit', 'CALON')}`;
 
-        const h3 = document.createElement('h3');
-        h3.id = `heading-faculty-${code}`;
-        h3.className = 'faculty-group-title';
-        h3.textContent = code;
-
-        if (facultyName !== code) {
-          const sub = document.createElement('span');
-          sub.className = 'faculty-group-sub';
-          sub.textContent = ` — ${facultyName}`;
-          h3.appendChild(sub);
-        }
-
-        header.appendChild(pill);
-        header.appendChild(h3);
-
-        const grid = document.createElement('div');
-        grid.className = members.length === 2 ? 'faculty-grid faculty-grid--two' : 'faculty-grid';
-        if (code === 'FESS' && members.length !== 2) grid.classList.add('faculty-grid--fess');
-
-        members.forEach(
-          /** @param {any} candidate */
-          (candidate) => {
-            const panelId = `manifesto-panel-${candidate.id}`;
-            const isOpen = expandedPanels.has(panelId);
-
-            const card = document.createElement('article');
-            card.id = `card-${candidate.id}`;
-            card.className = 'ornate-card';
-
-            const tag = document.createElement('span');
-            tag.className = 'card-faculty-tag';
-            tag.textContent = candidate.faculty;
-
-            const portrait = createPortraitElement(candidate, true, true);
-
-            const body = document.createElement('div');
-            body.className = 'card-body';
-
-            const h4 = document.createElement('h4');
-            h4.className = 'card-name';
-            h4.textContent = candidate.name;
-
-            const roleMeta = document.createElement('p');
-            roleMeta.className = 'card-role-meta';
-            roleMeta.textContent = `${candidate.role} • ${facultyName}`;
-
-            body.appendChild(h4);
-            body.appendChild(roleMeta);
-
-            if (candidate.branding && candidate.branding.name) {
-              const externalUrl = loader.getExternalManifestoUrl(candidate);
-              const brandingBox = document.createElement(externalUrl ? 'a' : 'div');
-              brandingBox.className = 'candidate-branding';
-
-              const bTitle = document.createElement('span');
-              bTitle.className = 'candidate-branding-title';
-              bTitle.textContent = candidate.branding.name;
-              brandingBox.appendChild(bTitle);
-
-              if (candidate.branding.slogan) {
-                const bSlogan = document.createElement('span');
-                bSlogan.className = 'candidate-branding-slogan';
-                bSlogan.textContent = candidate.branding.slogan;
-                brandingBox.appendChild(bSlogan);
-              }
-              if (brandingBox instanceof HTMLAnchorElement) {
-                const action = i18n.ui('buttons.exploreExternalManifesto', 'Terokai Manifesto Lengkap');
-                const opensInNewTab = i18n.ui('buttons.opensInNewTab', 'dibuka dalam tab baharu');
-                brandingBox.classList.add('candidate-branding--link');
-                brandingBox.href = externalUrl;
-                brandingBox.target = '_blank';
-                brandingBox.rel = 'noopener noreferrer';
-                brandingBox.setAttribute('aria-label', `${action} — ${candidate.branding.name} (${opensInNewTab})`);
-
-                const actionText = document.createElement('span');
-                actionText.className = 'manifesto-external-action';
-                const icon = document.createElement('span');
-                icon.setAttribute('aria-hidden', 'true');
-                icon.textContent = '↗';
-                actionText.append(action, icon);
-                brandingBox.appendChild(actionText);
-              }
-              body.appendChild(brandingBox);
-            }
-
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'manifesto-toggle-btn';
-            btn.setAttribute('aria-expanded', String(isOpen));
-            btn.setAttribute('aria-controls', panelId);
-            btn.dataset.accordionTarget = panelId;
-            btn.dataset.manifestoCount = String(candidate.manifesto.length);
-
-            const labelWrap = document.createElement('span');
-            labelWrap.className = 'manifesto-toggle-label';
-            labelWrap.appendChild(createScrollIcon());
-            const labelText = document.createElement('span');
-            labelText.className = 'manifesto-toggle-text';
-            labelText.textContent = getAccordionLabel(candidate.manifesto.length, isOpen);
-            labelWrap.appendChild(labelText);
-
-            const chevron = createChevronIcon();
-            if (isOpen) chevron.classList.add('rotated');
-
-            btn.appendChild(labelWrap);
-            btn.appendChild(chevron);
-
-            const panel = document.createElement('div');
-            panel.id = panelId;
-            panel.className = `accordion-content ${isOpen ? 'open' : ''}`;
-            const inner = document.createElement('div');
-            inner.className = 'accordion-inner';
-            inner.appendChild(createManifestoListElement(candidate.manifesto, false));
-            panel.appendChild(inner);
-
-            body.appendChild(btn);
-            body.appendChild(panel);
-
-            card.appendChild(tag);
-            card.appendChild(portrait);
-            card.appendChild(body);
-            grid.appendChild(card);
-
-            loader.hydrateCandidatePortrait(portrait, candidate);
-          }
-        );
-
-        section.appendChild(header);
-        section.appendChild(grid);
-        container.appendChild(section);
+      const heading = document.createElement('h3');
+      heading.id = headingId;
+      heading.className = 'faculty-group-title';
+      heading.textContent = faculty.code;
+      if (faculty.name && faculty.name !== faculty.code) {
+        const sub = document.createElement('span');
+        sub.className = 'faculty-group-sub';
+        sub.textContent = ` — ${faculty.name}`;
+        heading.appendChild(sub);
       }
-    );
 
+      header.append(pill, heading);
+      section.append(header, grid);
+      container.replaceChildren(section);
+    } else {
+      grid.classList.add('faculty-group-enter');
+      container.replaceChildren(grid);
+    }
     renderFacultyTabs();
   }
 
@@ -746,22 +745,6 @@
     }, 1800);
   }
 
-  function syncMobileMenuAria() {
-    const menuBtn = document.getElementById('mobile-menu-btn');
-    const drawer = document.getElementById('mobile-drawer');
-    const i18n = winApi().ASPIRA_I18N;
-    if (!menuBtn || !drawer || !i18n) return;
-
-    const isOpen = drawer.classList.contains('is-open');
-    menuBtn.setAttribute('aria-expanded', String(isOpen));
-    menuBtn.setAttribute(
-      'aria-label',
-      isOpen
-        ? i18n.ui('navigation.closeMobileMenu', 'Tutup menu navigasi')
-        : i18n.ui('navigation.openMobileMenu', 'Buka menu navigasi')
-    );
-  }
-
   function setupLanguageSwitcher() {
     const i18n = winApi().ASPIRA_I18N;
     const loader = winApi().ASPIRA_LOADER;
@@ -823,7 +806,6 @@
             showcase.refreshLanguage();
           }
         }
-        syncMobileMenuAria();
 
         global.scrollTo({ top: savedScrollY, behavior: 'auto' });
         global.setTimeout(() => {
@@ -833,37 +815,6 @@
         }, 200);
       }
     );
-  }
-
-  function setupMobileNavigation() {
-    const menuBtn = document.getElementById('mobile-menu-btn');
-    const drawer = document.getElementById('mobile-drawer');
-    if (!menuBtn || !drawer) return;
-
-    function closeMenu() {
-      if (!drawer) return;
-      drawer.classList.remove('is-open');
-      syncMobileMenuAria();
-    }
-
-    menuBtn.addEventListener('click', () => {
-      const willOpen = !drawer.classList.contains('is-open');
-      drawer.classList.toggle('is-open', willOpen);
-      syncMobileMenuAria();
-    });
-
-    drawer.addEventListener('click', (event) => {
-      if (event.target instanceof Element && event.target.closest('a')) {
-        closeMenu();
-      }
-    });
-
-    document.addEventListener('keydown', (event) => {
-      if (event instanceof KeyboardEvent && event.key === 'Escape' && drawer.classList.contains('is-open')) {
-        closeMenu();
-        menuBtn.focus();
-      }
-    });
   }
 
   function setupScrollReveal() {
@@ -929,7 +880,6 @@
 
     setupAccordionDelegation();
     setupFacultyTabsDelegation();
-    setupMobileNavigation();
 
     try {
       const initialLang = i18n.getInitialLanguage();
